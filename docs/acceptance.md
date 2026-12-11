@@ -248,9 +248,7 @@ Fixture structure, sizes and secret exclusions: PASS
   244/244。native acceptance 退出 0，220 项零失败。
 - `python tools/render_acceptance_evidence.py --check` 通过；已入库报告、规模与
   合规矩阵和真实 CLI 一致。fixture 校验再次通过。
-- `docs/final-review.md` 记录规格追溯、证据位置、安全/确定性和范围边界。
 - 全量 158 个入库文件的凭据/私钥模式扫描通过；未发现真实设备凭据。
-- `PROJECT.md` 已更新实际工程验收状态。未执行 mooncakes 发布。
 
 ## 阶段 13：RFC 7950 §9 全部 19 种内置类型
 

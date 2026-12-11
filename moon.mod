@@ -1,7 +1,7 @@
 // moonconf: offline NETCONF/YANG codecs and deterministic acceptance tools.
 name = "CGYH/moonconf"
 
-version = "0.1.4"
+version = "0.1.7"
 
 readme = "README.md"
 

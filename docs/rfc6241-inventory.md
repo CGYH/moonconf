@@ -12,8 +12,8 @@
 
 ### 1.1 节号纠偏
 
-- **hello 的正确出处是 RFC 6241 §8.1 “Capabilities Exchange”，原始行 2833–2846。** `fixtures/rfc6241/rfc6241-hello.json` 已使用 §8.1，不沿用 `PROJECT.md` 或旧设计材料中的 §8.3。
-- **代表案例 get-config 的正确出处是 RFC 6241 §7.1 “<get-config>”，原始行 1951–1990。** `fixtures/rfc6241/rfc6241-get-config.json` 已使用 §7.1，不沿用 `PROJECT.md` 或旧设计材料中的 §7.7；§7.7 实际是 `<get>`。
+- **hello 的正确出处是 RFC 6241 §8.1 “Capabilities Exchange”，原始行 2833–2846。** `fixtures/rfc6241/rfc6241-hello.json` 已使用 §8.1。
+- **代表案例 get-config 的正确出处是 RFC 6241 §7.1 “<get-config>”，原始行 1951–1990。** `fixtures/rfc6241/rfc6241-get-config.json` 已使用 §7.1，§7.7 实际是 `<get>`。
 - `rfc6241-edit-config-error` 组合文件**有意不在本次交付中创建**，由主代理组合 §7.2 的 edit-config 请求与 §4.3 的错误响应，避免并发冲突。
 
 ### 1.2 判定约定

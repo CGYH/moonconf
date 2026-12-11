@@ -3,7 +3,6 @@ _build/
 target/
 target
 .mooncakes/
-.moonagent/
 .scaffold/
 .env
 .env.*
@@ -15,3 +14,6 @@ PROJECT.md
 README.mbt.md
 cmd/moonconf/debug_stage_a.mbt
 src/yang/probe_length_wbtest.mbt
+申报书/
+NEXT.md
+PROJECT.md
