@@ -1,0 +1,262 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "CGYH/moonconf/src/yang"
+
+import {
+  "CGYH/moonconf/src/diagnostic",
+  "CGYH/moonconf/src/profile",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn build_schema(Array[YangSource], @profile.ProcessingLimits) -> YangSchema raise @diagnostic.MoonconfError
+
+pub fn parse_instance_identifier(TypeRef, String, location? : @diagnostic.SourceSpan?) -> InstanceIdentifierValue raise @diagnostic.MoonconfError
+
+pub fn parse_yang(YangSource, @profile.ProcessingLimits) -> YangDocument raise @diagnostic.MoonconfError
+
+pub fn parse_yang_value(TypeRef, String, location? : @diagnostic.SourceSpan?) -> YangValue raise @diagnostic.MoonconfError
+
+pub fn yang_value_semantic_eq(YangValue, YangValue) -> Bool
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum BuiltinType {
+  String
+  Int8
+  Int16
+  Int32
+  Int64
+  UInt8
+  UInt16
+  UInt32
+  UInt64
+  Boolean
+  Enumeration
+  Bits
+  Decimal64
+  Binary
+  Leafref
+  Identityref
+  Empty
+  Union
+  InstanceIdentifier
+}
+pub fn BuiltinType::as_string(Self) -> String
+pub fn BuiltinType::parse(String) -> Self?
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Decimal64Value {
+  lexical : String
+  fraction_digits : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum InstanceIdentifierPredicate {
+  Key(QualifiedName, String)
+  LeafListValue(String)
+  Position(UInt64)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct InstanceIdentifierStep {
+  name : QualifiedName
+  predicates : Array[InstanceIdentifierPredicate]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct InstanceIdentifierValue {
+  lexical : String
+  steps : Array[InstanceIdentifierStep]
+}
+pub fn InstanceIdentifierValue::semantic_eq(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) enum OrderedBy {
+  System
+  User
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PatternConstraint {
+  expression : String
+  invert_match : Bool
+  error_message : String?
+  error_app_tag : String?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct QualifiedName {
+  prefix : String?
+  local_name : String
+  namespace_uri : String?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ReferenceKind {
+  Import
+  Include
+  Typedef
+  Grouping
+  Uses
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ResolvedReference {
+  kind : ReferenceKind
+  target : String
+  origin : @diagnostic.SourceSpan
+  definition : @diagnostic.SourceSpan
+  source_chain : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Revision {
+  value : String
+  location : @diagnostic.SourceSpan
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SchemaCase {
+  name : String
+  children : Array[SchemaNode]
+  mandatory : Bool
+  when : String?
+  if_features : Array[String]
+  location : @diagnostic.SourceSpan
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SchemaNode {
+  kind : SchemaNodeKind
+  name : String
+  namespace_uri : String
+  type_ref : TypeRef?
+  key_names : Array[String]
+  children : Array[SchemaNode]
+  cases : Array[SchemaCase]
+  config : Bool?
+  mandatory : Bool
+  defaults : Array[String]
+  presence : Bool
+  min_elements : Int32
+  max_elements : Int32?
+  ordered_by : OrderedBy
+  status : String
+  when : String?
+  if_features : Array[String]
+  location : @diagnostic.SourceSpan
+  origin : Array[String]
+}
+pub fn SchemaNode::effective_config(Self, Bool) -> Bool
+pub fn SchemaNode::effective_defaults(Self) -> Array[String]
+pub fn SchemaNode::effective_status(Self, String) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SchemaNodeKind {
+  Container
+  Leaf
+  LeafList
+  List
+  Choice
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TypeConstraints {
+  enum_values : Array[String]
+  bit_values : Array[String]
+  fraction_digits : Int32?
+  path : String?
+  bases : Array[String]
+  range : String?
+  ranges : Array[String]
+  lengths : Array[String]
+  length_minimum : UInt64?
+  length_maximum : UInt64?
+  patterns : Array[PatternConstraint]
+  members : Array[TypeRef]
+  require_instance : Bool?
+  type_default : String?
+}
+pub fn TypeConstraints::empty() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TypeRef {
+  lexical : String
+  builtin : BuiltinType
+  typedef_name : String?
+  constraints : TypeConstraints
+  location : @diagnostic.SourceSpan
+  definition_location : @diagnostic.SourceSpan?
+  default_value : String?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct UnionValue {
+  member_type : TypeRef
+  value : YangValue
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct YangDocument {
+  kind : YangDocumentKind
+  name : String
+  namespace_uri : String
+  prefix : String
+  belongs_to : String?
+  root : YangStatement
+}
+pub fn YangDocument::revisions(Self) -> Array[Revision]
+
+#derive(Eq, @debug.Debug)
+pub(all) enum YangDocumentKind {
+  Module
+  Submodule
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct YangSchema {
+  documents : Array[YangDocument]
+  primary : YangDocument
+  roots : Array[SchemaNode]
+  references : Array[ResolvedReference]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct YangSource {
+  name : String
+  text : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct YangStatement {
+  keyword : String
+  argument : String?
+  children : Array[YangStatement]
+  location : @diagnostic.SourceSpan
+}
+pub fn YangStatement::arg(Self) -> String
+pub fn YangStatement::child(Self, String) -> Self?
+pub fn YangStatement::children_named(Self, String) -> Array[Self]
+
+#derive(Eq, @debug.Debug)
+pub(all) enum YangValue {
+  Text(String)
+  Signed(Int64)
+  Unsigned(UInt64)
+  Boolean(Bool)
+  Enumeration(String)
+  Bits(Array[String])
+  Decimal64(Decimal64Value)
+  Binary(String)
+  Leafref(String)
+  Identityref(QualifiedName)
+  Empty
+  UnionValue(UnionValue)
+  InstanceIdentifier(InstanceIdentifierValue)
+}
+
+// Type aliases
+
+// Traits
