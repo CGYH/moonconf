@@ -1,0 +1,7 @@
+import {
+  "CGYH/moonconf/src/diagnostic",
+  "CGYH/moonconf/src/profile",
+  "CGYH/moonconf/src/xml",
+  "CGYH/moonconf/src/yang",
+  "moonbitlang/core/debug",
+}

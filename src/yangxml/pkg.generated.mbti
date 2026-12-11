@@ -1,0 +1,71 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "CGYH/moonconf/src/yangxml"
+
+import {
+  "CGYH/moonconf/src/diagnostic",
+  "CGYH/moonconf/src/profile",
+  "CGYH/moonconf/src/xml",
+  "CGYH/moonconf/src/yang",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn create_instance(@yang.YangSchema, Array[DataNode]) -> DataInstance raise @diagnostic.MoonconfError
+
+pub fn encode_instance(DataInstance, @profile.ProcessingLimits) -> String raise @diagnostic.MoonconfError
+
+pub fn parse_instance(@yang.YangSchema, @xml.XmlSource, @profile.ProcessingLimits) -> DataInstance raise @diagnostic.MoonconfError
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ContainerValue {
+  name : @xml.XmlName
+  children : Array[DataNode]
+}
+pub fn ContainerValue::make(@xml.XmlName, Array[DataNode]) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DataInstance {
+  schema : @yang.YangSchema
+  roots : Array[DataNode]
+}
+pub fn DataInstance::semantic_eq(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DataNode {
+  Container(ContainerValue)
+  Leaf(LeafValue)
+  LeafListEntry(LeafListValue)
+  List(ListValue)
+}
+pub fn DataNode::name(Self) -> @xml.XmlName
+pub fn DataNode::semantic_eq(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LeafListValue {
+  name : @xml.XmlName
+  value : @yang.YangValue
+}
+pub fn LeafListValue::make(@xml.XmlName, @yang.YangValue) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LeafValue {
+  name : @xml.XmlName
+  value : @yang.YangValue
+}
+pub fn LeafValue::make(@xml.XmlName, @yang.YangValue) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ListValue {
+  name : @xml.XmlName
+  children : Array[DataNode]
+  key_names : Array[String]
+}
+pub fn ListValue::key_identity(Self) -> Array[@yang.YangValue]
+pub fn ListValue::make(@xml.XmlName, Array[DataNode]) -> Self
+
+// Type aliases
+
+// Traits
