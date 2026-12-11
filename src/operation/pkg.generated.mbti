@@ -1,0 +1,113 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "CGYH/moonconf/src/operation"
+
+import {
+  "CGYH/moonconf/src/diagnostic",
+  "CGYH/moonconf/src/profile",
+  "CGYH/moonconf/src/xml",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const NETCONF_BASE_NAMESPACE : String = "urn:ietf:params:xml:ns:netconf:base:1.0"
+
+pub fn decode_operation(@xml.XmlSource, @profile.ProcessingLimits) -> Operation raise @diagnostic.MoonconfError
+
+pub fn encode_operation(Operation, @profile.ProcessingLimits) -> String raise @diagnostic.MoonconfError
+
+pub fn ensure_namespaces(@xml.XmlElement, Array[@xml.XmlAttribute]) -> @xml.XmlElement raise @diagnostic.MoonconfError
+
+pub fn operation_to_xml(Operation) -> @xml.XmlElement raise @diagnostic.MoonconfError
+
+pub fn parse_operation(@xml.XmlElement) -> Operation raise @diagnostic.MoonconfError
+
+pub fn require_device_execution(Operation) -> Unit raise @diagnostic.MoonconfError
+
+pub fn xml_semantic_equal(@xml.XmlElement, @xml.XmlElement) -> Bool
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct CloseSessionOperation {
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CopyConfigOperation {
+  source : DatastoreRef
+  target : DatastoreRef
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DatastoreRef {
+  Running
+  Candidate
+  Startup
+  Url(String)
+  Named(@xml.XmlName)
+}
+pub fn DatastoreRef::name(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DeleteConfigOperation {
+  target : DatastoreRef
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct EditConfigOperation {
+  target : DatastoreRef
+  config : @xml.XmlElement
+  default_operation : String?
+  error_option : String?
+  test_option : String?
+}
+pub fn EditConfigOperation::edit_operation(Self) -> EditOperation raise @diagnostic.MoonconfError
+pub fn EditConfigOperation::root_operation(Self) -> EditOperation raise @diagnostic.MoonconfError
+
+#derive(Eq, @debug.Debug)
+pub(all) enum EditOperation {
+  Merge
+  Replace
+  Create
+  Delete
+}
+pub fn EditOperation::as_string(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct GetConfigOperation {
+  source : DatastoreRef
+  filter : @xml.XmlElement?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct GetOperation {
+  filter : @xml.XmlElement?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LockOperation {
+  target : DatastoreRef
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Operation {
+  Get(GetOperation)
+  GetConfig(GetConfigOperation)
+  EditConfig(EditConfigOperation)
+  CopyConfig(CopyConfigOperation)
+  DeleteConfig(DeleteConfigOperation)
+  Lock(LockOperation)
+  Unlock(UnlockOperation)
+  CloseSession(CloseSessionOperation)
+}
+pub fn Operation::name(Self) -> String
+pub fn Operation::semantic_eq(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) struct UnlockOperation {
+  target : DatastoreRef
+}
+
+// Type aliases
+
+// Traits
