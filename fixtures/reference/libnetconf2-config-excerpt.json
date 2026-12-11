@@ -1,0 +1,20 @@
+{
+  "case_id": "reference-libnetconf2-config-excerpt",
+  "category": "reference",
+  "kind": "xml",
+  "standard": null,
+  "reference": {
+    "project": "CESNET/libnetconf2",
+    "url": "https://github.com/CESNET/libnetconf2/blob/f191449dd20f792479fe95dbc10db41b4845efbf/tests/data/config.xml",
+    "commit": "f191449dd20f792479fe95dbc10db41b4845efbf",
+    "license": "BSD-3-Clause",
+    "verified": true,
+    "path": "tests/data/config.xml",
+    "license_notice": "fixtures/NOTICE.md",
+    "license_text": "fixtures/licenses/libnetconf2-LICENSE"
+  },
+  "input": "<netconf-server xmlns=\"urn:ietf:params:xml:ns:yang:ietf-netconf-server\"><listen><idle-timeout>420</idle-timeout></listen></netconf-server>",
+  "expected": {"status": "success", "root_name": "netconf-server", "namespace_uri": "urn:ietf:params:xml:ns:yang:ietf-netconf-server", "idle_timeout": "420"},
+  "na_reason": null,
+  "source_note": "仅摘录公开样例中的根元素、listen 与 idle-timeout=420；原文件其他内容以及所有密钥/私钥字段均未入库。这是删节样例，不是完整配置文件。"
+}

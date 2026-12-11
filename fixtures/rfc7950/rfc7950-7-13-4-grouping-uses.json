@@ -1,0 +1,17 @@
+{
+  "case_id": "rfc7950-7-13-4-grouping-uses",
+  "category": "normal",
+  "kind": "yangxml",
+  "standard": {
+    "rfc": "RFC 7950",
+    "section": "7.13.4"
+  },
+  "input": "<http-server>\n  <name>extern-web</name>\n  <ip>192.0.2.1</ip>\n  <port>80</port>\n</http-server>",
+  "expected": {
+    "status": "success",
+    "root_name": "http-server",
+    "namespace_uri": ""
+  },
+  "na_reason": null,
+  "yang": "import example-system {\n  prefix \"sys\";\n}\n\ncontainer http-server {\n  leaf name {\n    type string;\n  }\n  uses sys:endpoint;\n}"
+}

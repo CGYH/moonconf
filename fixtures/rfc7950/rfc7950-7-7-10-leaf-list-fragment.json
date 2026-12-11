@@ -1,0 +1,20 @@
+{
+  "case_id": "rfc7950-7-7-10-leaf-list-fragment",
+  "category": "normal",
+  "kind": "yangxml-fragment",
+  "fragment": true,
+  "standard": {
+    "rfc": "RFC 7950",
+    "section": "7.7.10"
+  },
+  "input": "<allow-user>alice</allow-user>\n<allow-user>bob</allow-user>",
+  "expected": {
+    "status": "success",
+    "fragment_roots": [
+      {"root_name": "allow-user", "namespace_uri": ""},
+      {"root_name": "allow-user", "namespace_uri": ""}
+    ]
+  },
+  "na_reason": null,
+  "yang": "leaf-list allow-user {\n  type string;\n  description\n    \"A list of user name patterns to allow.\";\n}"
+}

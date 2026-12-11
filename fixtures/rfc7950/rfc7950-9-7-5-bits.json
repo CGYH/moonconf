@@ -1,0 +1,17 @@
+{
+  "case_id": "rfc7950-9-7-5-bits",
+  "category": "normal",
+  "kind": "yangxml",
+  "standard": {
+    "rfc": "RFC 7950",
+    "section": "9.7.5"
+  },
+  "input": "<mybits>disable-nagle ten-mb-only</mybits>",
+  "expected": {
+    "status": "success",
+    "root_name": "mybits",
+    "namespace_uri": ""
+  },
+  "na_reason": null,
+  "yang": "typedef mybits-type {\n  type bits {\n    bit disable-nagle {\n      position 0;\n    }\n    bit auto-sense-speed {\n      position 1;\n    }\n    bit ten-mb-only {\n      position 2;\n    }\n  }\n}\n\nleaf mybits {\n  type mybits-type;\n  default \"auto-sense-speed\";\n}"
+}

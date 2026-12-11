@@ -1,0 +1,9 @@
+{
+  "case_id": "rfc6241-s6-4-3-users-user-request",
+  "category": "normal",
+  "kind": "netconf",
+  "standard": {"rfc": "RFC 6241", "section": "§6.4.3"},
+  "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <get-config>\n    <source><running/></source>\n    <filter type=\"subtree\">\n      <top xmlns=\"http://example.com/schema/1.2/config\">\n        <users><user/></users>\n      </top>\n    </filter>\n  </get-config>\n</rpc>",
+  "expected": {"status": "success", "message_types": ["rpc"], "operation": "get-config", "message_id": "101", "source": "running", "selection_node": "user"},
+  "na_reason": null
+}

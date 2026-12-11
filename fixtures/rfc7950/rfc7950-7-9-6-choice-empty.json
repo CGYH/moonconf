@@ -1,0 +1,25 @@
+{
+  "case_id": "rfc7950-7-9-6-choice-empty",
+  "category": "round-trip",
+  "kind": "yangxml",
+  "standard": {
+    "rfc": "RFC 7950",
+    "section": "7.9.6"
+  },
+  "input": "<protocol>\n  <tcp/>\n</protocol>",
+  "yang": "container protocol { choice name { case a { leaf udp { type empty; } } case b { leaf tcp { type empty; } } } }",
+  "expected": {
+    "status": "success",
+    "root": {
+      "local_name": "protocol",
+      "namespace_uri": ""
+    },
+    "choice": "name",
+    "case": "b",
+    "values": [
+      ""
+    ]
+  },
+  "na_reason": null,
+  "derivation": "input 和 yang 分别是 RFC 7950 §7.9.6 的连续 XML/YANG 原文。执行器仅为片段补充标准 module 包装与空数据 namespace；不改变 empty 值和所选 case。"
+}

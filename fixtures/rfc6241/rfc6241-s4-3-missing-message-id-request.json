@@ -1,0 +1,9 @@
+{
+  "case_id": "rfc6241-s4-3-missing-message-id-request",
+  "category": "normal",
+  "kind": "netconf",
+  "standard": {"rfc": "RFC 6241", "section": "§4.3"},
+  "input": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <get-config>\n    <source>\n      <running/>\n    </source>\n  </get-config>\n</rpc>",
+  "expected": {"status": "local_failure", "message_types": ["rpc"], "error_code": "NETCONF_MESSAGE_ID_ERROR"},
+  "na_reason": null
+}

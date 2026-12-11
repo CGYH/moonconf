@@ -1,0 +1,17 @@
+{
+  "case_id": "rfc7950-4-2-5-typedef",
+  "category": "normal",
+  "kind": "yangxml",
+  "standard": {
+    "rfc": "RFC 7950",
+    "section": "4.2.5"
+  },
+  "input": "<completed>20</completed>",
+  "expected": {
+    "status": "success",
+    "root_name": "completed",
+    "namespace_uri": ""
+  },
+  "na_reason": null,
+  "yang": "typedef percent {\n  type uint8 {\n    range \"0 .. 100\";\n  }\n}\n\nleaf completed {\n  type percent;\n}"
+}

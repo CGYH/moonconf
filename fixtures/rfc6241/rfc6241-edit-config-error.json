@@ -1,0 +1,25 @@
+{
+  "case_id": "rfc6241-edit-config-error",
+  "category": "normal",
+  "kind": "netconf",
+  "standard": {"rfc": "RFC 6241", "section": "§7.2 request + §4.3 error model (editorial composite)"},
+  "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <edit-config>\n    <target><running/></target>\n    <config><top xmlns=\"http://example.com/schema/1.2/config\"><interface><name>Ethernet0/0</name><mtu>1500</mtu></interface></top></config>\n  </edit-config>\n</rpc>\n]]>]]>\n<rpc-reply message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <rpc-error>\n    <error-type>application</error-type>\n    <error-tag>invalid-value</error-tag>\n    <error-severity>error</error-severity>\n    <error-app-tag>mtu-out-of-range</error-app-tag>\n    <error-path xmlns:t=\"http://example.com/schema/1.2/config\">/t:top/t:interface[t:name=\"Ethernet0/0\"]/t:mtu</error-path>\n    <error-message xml:lang=\"en\">MTU value 25000 is not within range 256..9192</error-message>\n    <error-info><t:bad-element xmlns:t=\"http://example.com/schema/1.2/config\">mtu</t:bad-element><t:bad-value xmlns:t=\"http://example.com/schema/1.2/config\">25000</t:bad-value></error-info>\n  </rpc-error>\n</rpc-reply>\n]]>]]>",
+  "expected": {
+    "status": "protocol_error",
+    "message_types": ["rpc", "rpc-reply"],
+    "operation": "edit-config",
+    "message_id": "101",
+    "target": "running",
+    "errors": [{
+      "error_type": "application",
+      "error_tag": "invalid-value",
+      "error_severity": "error",
+      "error_app_tag": "mtu-out-of-range",
+      "error_path": "/t:top/t:interface[t:name=\"Ethernet0/0\"]/t:mtu",
+      "error_message": {"text": "MTU value 25000 is not within range 256..9192", "language": "en"},
+      "error_info": {"root": "bad-element", "namespace_uri": "http://example.com/schema/1.2/config", "text": "mtu"}
+    }]
+  },
+  "na_reason": null,
+  "derivation": "请求逐字取自 §7.2 主示例；错误路径和消息取自 §4.3 多错误示例的第一项。error-app-tag 与 error-info 是为覆盖完整字段而明确添加的自造内容，不属于 RFC 原文。此文件是编辑组合案例，不是 RFC 中连续出现的单一请求/响应示例。"
+}

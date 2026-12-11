@@ -1,0 +1,9 @@
+{
+  "case_id": "rfc6241-s8-3-5-2-lock-candidate",
+  "category": "normal",
+  "kind": "netconf",
+  "standard": {"rfc": "RFC 6241", "section": "§8.3.5.2"},
+  "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <lock><target><candidate/></target></lock>\n</rpc>",
+  "expected": {"status": "success", "message_types": ["rpc"], "operation": "lock", "message_id": "101", "target": "candidate"},
+  "na_reason": null
+}

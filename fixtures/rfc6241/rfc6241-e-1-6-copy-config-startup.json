@@ -1,0 +1,9 @@
+{
+  "case_id": "rfc6241-e-1-6-copy-config-startup",
+  "category": "normal",
+  "kind": "netconf",
+  "standard": {"rfc": "RFC 6241", "section": "附录 E.1.6"},
+  "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <copy-config>\n    <target><startup/></target>\n    <source><running/></source>\n  </copy-config>\n</rpc>",
+  "expected": {"status": "success", "message_types": ["rpc"], "operation": "copy-config", "message_id": "101", "target": "startup", "source": "running"},
+  "na_reason": null
+}

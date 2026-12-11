@@ -1,0 +1,16 @@
+{
+  "case_id": "rfc7950-6-4-1-1-data-tree",
+  "category": "normal",
+  "kind": "yangxml",
+  "standard": {
+    "rfc": "RFC 7950",
+    "section": "6.4.1.1"
+  },
+  "input": "<a xmlns=\"urn:example:a\">\n  <b>\n    <id>1</id>\n  </b>\n  <b>\n    <id>2</id>\n  </b>\n</a>",
+  "expected": {
+    "status": "success",
+    "root_name": "a",
+    "namespace_uri": "urn:example:a"
+  },
+  "na_reason": null
+}

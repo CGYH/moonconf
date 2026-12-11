@@ -1,0 +1,9 @@
+{
+  "case_id": "rfc6241-s8-9-5-1-get-config-xpath-exchange",
+  "category": "normal",
+  "kind": "netconf",
+  "standard": {"rfc": "RFC 6241", "section": "§8.9.5.1"},
+  "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <get-config>\n    <source><running/></source>\n    <!-- get the user named fred -->\n    <filter xmlns:t=\"http://example.com/schema/1.2/config\" type=\"xpath\" select=\"/t:top/t:users/t:user[t:name='fred']\"/>\n  </get-config>\n</rpc>\n]]>]]>\n<rpc-reply message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <data>\n    <top xmlns=\"http://example.com/schema/1.2/config\">\n      <users><user><name>fred</name><company-info><id>2</id></company-info></user></users>\n    </top>\n  </data>\n</rpc-reply>\n]]>]]>",
+  "expected": {"status": "success", "message_types": ["rpc", "rpc-reply"], "operation": "get-config", "message_id": "101", "source": "running", "filter_type": "xpath", "selected_users": ["fred"], "xpath_evaluation": false},
+  "na_reason": null
+}

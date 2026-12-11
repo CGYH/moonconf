@@ -1,0 +1,17 @@
+{
+  "case_id": "rfc7950-7-6-8-leaf",
+  "category": "normal",
+  "kind": "yangxml",
+  "standard": {
+    "rfc": "RFC 7950",
+    "section": "7.6.8"
+  },
+  "input": "<port>2022</port>",
+  "expected": {
+    "status": "success",
+    "root_name": "port",
+    "namespace_uri": ""
+  },
+  "na_reason": null,
+  "yang": "leaf port {\n  type inet:port-number;\n  default 22;\n  description\n    \"The port to which the SSH server listens.\";\n}"
+}

@@ -1,0 +1,21 @@
+{
+  "case_id": "rfc7950-9-9-6-leafref-interface-fragment",
+  "category": "normal",
+  "kind": "yangxml-fragment",
+  "fragment": true,
+  "standard": {
+    "rfc": "RFC 7950",
+    "section": "9.9.6"
+  },
+  "input": "<interface>\n  <name>eth0</name>\n</interface>\n<interface>\n  <name>lo</name>\n</interface>\n\n<mgmt-interface>eth0</mgmt-interface>",
+  "expected": {
+    "status": "success",
+    "fragment_roots": [
+      {"root_name": "interface", "namespace_uri": ""},
+      {"root_name": "interface", "namespace_uri": ""},
+      {"root_name": "mgmt-interface", "namespace_uri": ""}
+    ]
+  },
+  "na_reason": null,
+  "yang": "list interface {\n  key \"name\";\n  leaf name {\n    type string;\n  }\n  leaf admin-status {\n    type admin-status;\n  }\n  list address {\n    key \"ip\";\n    leaf ip {\n      type yang:ip-address;\n    }\n  }\n}\n\nleaf mgmt-interface {\n  type leafref {\n    path \"../interface/name\";\n  }\n}"
+}

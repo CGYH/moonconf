@@ -1,0 +1,22 @@
+{
+  "case_id": "rfc7950-9-11-4-empty",
+  "category": "normal",
+  "kind": "yangxml",
+  "standard": {
+    "rfc": "RFC 7950",
+    "section": "9.11.4"
+  },
+  "input": "<enable-qos/>",
+  "yang": "leaf enable-qos { type empty; }",
+  "expected": {
+    "status": "success",
+    "root": {
+      "local_name": "enable-qos",
+      "namespace_uri": ""
+    },
+    "type": "empty",
+    "value": ""
+  },
+  "na_reason": null,
+  "derivation": "input 和 yang 分别是 RFC 7950 §9.11.4 的连续 XML/YANG 原文。执行器仅为片段补充标准 module 包装与空数据 namespace。"
+}

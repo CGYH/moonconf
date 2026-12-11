@@ -1,0 +1,9 @@
+{
+  "case_id": "rfc6241-s6-4-7-multiple-subtrees-exchange",
+  "category": "normal",
+  "kind": "netconf",
+  "standard": {"rfc": "RFC 6241", "section": "§6.4.7"},
+  "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <get-config>\n    <source><running/></source>\n    <filter type=\"subtree\">\n      <top xmlns=\"http://example.com/schema/1.2/config\">\n        <users>\n          <user><name>root</name><company-info/></user>\n          <user><name>fred</name><company-info><id/></company-info></user>\n          <user><name>barney</name><type>superuser</type><company-info><dept/></company-info></user>\n        </users>\n      </top>\n    </filter>\n  </get-config>\n</rpc>\n]]>]]>\n<rpc-reply message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <data>\n    <top xmlns=\"http://example.com/schema/1.2/config\">\n      <users>\n        <user><name>root</name><company-info><dept>1</dept><id>1</id></company-info></user>\n        <user><name>fred</name><company-info><id>2</id></company-info></user>\n      </users>\n    </top>\n  </data>\n</rpc-reply>\n]]>]]>",
+  "expected": {"status": "success", "message_types": ["rpc", "rpc-reply"], "operation": "get-config", "message_id": "101", "source": "running", "selected_users": ["root", "fred"]},
+  "na_reason": null
+}

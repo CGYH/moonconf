@@ -1,0 +1,22 @@
+{
+  "case_id": "rfc7950-9-13-4-instance-identifier-user",
+  "category": "normal",
+  "kind": "yangxml",
+  "standard": {
+    "rfc": "RFC 7950",
+    "section": "9.13.4"
+  },
+  "input": "<target xmlns=\"urn:example:system\" xmlns:ex=\"urn:example:system\">/ex:system/ex:user[ex:name='fred']/ex:type</target>",
+  "yang": "module rfc-instance-path { yang-version 1.1; namespace \"urn:example:system\"; prefix ex; leaf target { type instance-identifier { require-instance false; } } container system { list user { key \"name\"; leaf name { type string; } leaf type { type string; } } } }",
+  "expected": {
+    "status": "success",
+    "type": "instance-identifier",
+    "value": "/ex:system/ex:user[ex:name='fred']/ex:type",
+    "path_steps": 3,
+    "path_namespace": "urn:example:system",
+    "require_instance": false,
+    "xpath_evaluation": false
+  },
+  "na_reason": null,
+  "derivation": "词法值逐字取自 RFC 7950 §9.13.4 列表项叶例；XML 包装、默认空数据 namespace、ex 前缀声明与最小 schema 是明确补充的测试上下文，不冒充 RFC 连续 XML 原文。仅做路径/schema 校验，不求值实例存在性。"
+}

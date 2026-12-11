@@ -1,0 +1,9 @@
+{
+  "case_id": "rfc6241-e-1-7-unlock-candidate",
+  "category": "normal",
+  "kind": "netconf",
+  "standard": {"rfc": "RFC 6241", "section": "附录 E.1.7"},
+  "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <unlock><target><candidate/></target></unlock>\n</rpc>",
+  "expected": {"status": "success", "message_types": ["rpc"], "operation": "unlock", "message_id": "101", "target": "candidate"},
+  "na_reason": null
+}

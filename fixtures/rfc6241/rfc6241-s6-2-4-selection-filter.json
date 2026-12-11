@@ -1,0 +1,9 @@
+{
+  "case_id": "rfc6241-s6-2-4-selection-filter",
+  "category": "normal",
+  "kind": "netconf",
+  "standard": {"rfc": "RFC 6241", "section": "§6.2.4"},
+  "input": "<filter type=\"subtree\">\n  <top xmlns=\"http://example.com/schema/1.2/config\">\n    <users/>\n  </top>\n</filter>",
+  "expected": {"status": "success", "message_types": ["filter"], "filter_type": "subtree", "selection_node": "users"},
+  "na_reason": null
+}

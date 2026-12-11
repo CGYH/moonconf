@@ -1,0 +1,191 @@
+[
+  {
+    "case_id": "rfc6241-na-notification",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {"rfc": "RFC 6241", "section": "§1.1、§1.2"},
+    "input": "",
+    "expected": {"status": "na"},
+    "na_reason": "notification 与 event 流不属于 P0；本项目不实现服务器主动通知或 RFC 5277。RFC 6241 此处只有术语定义和分层图，没有可抽取的完整 notification XML 报文，故 input 有意为空。"
+  },
+  {
+    "case_id": "rfc6241-na-transport",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {"rfc": "RFC 6241", "section": "§2"},
+    "input": "",
+    "expected": {"status": "na"},
+    "na_reason": "§2 规定连接、认证、完整性、机密性及强制 SSH 传输映射；P0 只做离线 XML/NETCONF 编解码，不建立 SSH/TLS 会话、不处理凭据，也不访问真实设备。本节无完整 XML 报文示例，故 input 有意为空。"
+  },
+  {
+    "case_id": "rfc6241-na-chunked-framing",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {"rfc": "RFC 6241", "section": "§4（并结合全文检索）"},
+    "input": "",
+    "expected": {"status": "na"},
+    "na_reason": "chunked 是 P0 不承诺的其他分帧机制；P0 只接受经典 ]]>]]> 分界，不能自动识别 chunked。RFC 6241 全文没有 chunked XML 示例，§4 仅定义 RPC 消息模型，故 input 有意为空，且不臆造标准报文。"
+  },
+  {
+    "case_id": "rfc6241-na-s4-1-rpc-skeleton",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {"rfc": "RFC 6241", "section": "§4.1"},
+    "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <some-method>\n    <!-- method parameters here... -->\n  </some-method>\n</rpc>",
+    "expected": {"status": "na"},
+    "na_reason": "外层虽是 rpc，但唯一方法 some-method 不在 P0 八种操作清单内；严格范围下不能借通用扩展名义把自定义操作标为 normal。"
+  },
+  {
+    "case_id": "rfc6241-na-s4-1-my-own-method",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {"rfc": "RFC 6241", "section": "§4.1"},
+    "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <my-own-method xmlns=\"http://example.net/me/my-own/1.0\">\n    <my-first-parameter>14</my-first-parameter>\n    <another-parameter>fred</another-parameter>\n  </my-own-method>\n</rpc>",
+    "expected": {"status": "na"},
+    "na_reason": "my-own-method 是说明 RPC 自定义方法的示例，不属于 get/get-config/edit-config/copy-config/delete-config/lock/unlock/close-session，故整例 NA。"
+  },
+  {
+    "case_id": "rfc6241-na-s4-1-rock-the-house",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {"rfc": "RFC 6241", "section": "§4.1"},
+    "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <rock-the-house xmlns=\"http://example.net/rock/1.0\">\n    <zip-code>27606-0100</zip-code>\n  </rock-the-house>\n</rpc>",
+    "expected": {"status": "na"},
+    "na_reason": "rock-the-house 是自定义 RPC 方法，不在 P0 八种操作清单内；rpc 外壳在范围内并不能使该操作负载进入 P0。"
+  },
+  {
+    "case_id": "rfc6241-na-s7-2-edit-operation-remove",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {"rfc": "RFC 6241", "section": "§7.2"},
+    "input": "",
+    "expected": {"status": "na"},
+    "na_reason": "RFC 的 operation 属性还定义 remove，但 P0 明确只覆盖 merge、replace、create、delete 四类。此处只有 remove 的语义说明，没有独立完整 XML 报文，故 input 有意为空，不能补造 remove fixture。"
+  },
+  {
+    "case_id": "rfc6241-na-s7-9-kill-session-exchange",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {"rfc": "RFC 6241", "section": "§7.9"},
+    "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <kill-session><session-id>4</session-id></kill-session>\n</rpc>\n]]>]]>\n<rpc-reply message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <ok/>\n</rpc-reply>\n]]>]]>",
+    "expected": {"status": "na"},
+    "na_reason": "kill-session 被明确排除在 P0 八种操作之外；其 session-id 参数和强制终止会话语义均不纳入离线编解码承诺。"
+  },
+  {
+    "case_id": "rfc6241-na-s8-3-4-1-commit-exchange",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {"rfc": "RFC 6241", "section": "§8.3.4.1"},
+    "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <commit/>\n</rpc>\n]]>]]>\n<rpc-reply message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <ok/>\n</rpc-reply>\n]]>]]>",
+    "expected": {"status": "na"},
+    "na_reason": "commit 是 candidate capability 新增操作，不在 P0 操作清单；P0 不实现候选配置发布或真实 datastore 事务。"
+  },
+  {
+    "case_id": "rfc6241-na-s8-3-4-2-discard-changes",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {"rfc": "RFC 6241", "section": "§8.3.4.2"},
+    "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <discard-changes/>\n</rpc>",
+    "expected": {"status": "na"},
+    "na_reason": "discard-changes 是 candidate capability 的另一新增操作，不在 P0 八种操作内，并涉及真实候选配置回退语义。"
+  },
+  {
+    "case_id": "rfc6241-na-s8-4-4-1-confirmed-commit-exchange",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {"rfc": "RFC 6241", "section": "§8.4.4.1"},
+    "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <commit><confirmed/></commit>\n</rpc>\n]]>]]>\n<rpc-reply message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <ok/>\n</rpc-reply>\n]]>]]>",
+    "expected": {"status": "na"},
+    "na_reason": "该独立请求/响应对执行带 confirmed 参数的 commit；commit 与 confirmed-commit 能力均超出 P0，不与同节 cancel-commit 对合并。"
+  },
+  {
+    "case_id": "rfc6241-na-s8-4-4-1-cancel-commit-exchange",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {"rfc": "RFC 6241", "section": "§8.4.4.1"},
+    "input": "<rpc message-id=\"102\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <cancel-commit/>\n</rpc>\n]]>]]>\n<rpc-reply message-id=\"102\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <ok/>\n</rpc-reply>\n]]>]]>",
+    "expected": {"status": "na"},
+    "na_reason": "cancel-commit 被明确排除在 P0 外；其取消进行中的 confirmed commit 及持久提交关联语义不属于离线基础操作编解码。"
+  },
+  {
+    "case_id": "rfc6241-na-s8-4-5-1-confirmed-commit-timeout-exchange",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {"rfc": "RFC 6241", "section": "§8.4.5.1"},
+    "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <commit><confirmed/><confirm-timeout>120</confirm-timeout></commit>\n</rpc>\n]]>]]>\n<rpc-reply message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <ok/>\n</rpc-reply>\n]]>]]>",
+    "expected": {"status": "na"},
+    "na_reason": "此例是带 confirm-timeout 的 commit，核心操作 commit 已超出 P0；超时回滚和设备状态变更也不属于离线 Profile。"
+  },
+  {
+    "case_id": "rfc6241-na-s8-4-5-1-persistent-commit-start-exchange",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {"rfc": "RFC 6241", "section": "§8.4.5.1"},
+    "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <commit><confirmed/><persist>IQ,d4668</persist></commit>\n</rpc>\n]]>]]>\n<rpc-reply message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <ok/>\n</rpc-reply>\n]]>]]>",
+    "expected": {"status": "na"},
+    "na_reason": "此独立对启动 persistent confirmed commit，commit、persist 及跨会话持久令牌语义均在 P0 外；不与后续确认对合并。"
+  },
+  {
+    "case_id": "rfc6241-na-s8-4-5-1-persistent-commit-confirm-exchange",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {"rfc": "RFC 6241", "section": "§8.4.5.1"},
+    "input": "<rpc message-id=\"102\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <commit><persist-id>IQ,d4668</persist-id></commit>\n</rpc>\n]]>]]>\n<rpc-reply message-id=\"102\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <ok/>\n</rpc-reply>\n]]>]]>",
+    "expected": {"status": "na"},
+    "na_reason": "此独立对通过 persist-id 确认 persistent commit；commit 操作及跨会话确认语义均不属于 P0。"
+  },
+  {
+    "case_id": "rfc6241-na-s8-6-4-1-validate-exchange",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {"rfc": "RFC 6241", "section": "§8.6.4.1"},
+    "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <validate><source><candidate/></source></validate>\n</rpc>\n]]>]]>\n<rpc-reply message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <ok/>\n</rpc-reply>\n]]>]]>",
+    "expected": {"status": "na"},
+    "na_reason": "validate 被明确排除在 P0 外；其配置语法/语义验证及 candidate 处理不能借 source/config 外壳转为 P0 案例。"
+  },
+  {
+    "case_id": "rfc6241-na-appendix-b-netconf-xsd",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {"rfc": "RFC 6241", "section": "附录 B"},
+    "input": "",
+    "expected": {"status": "na"},
+    "na_reason": "附录 B 是完整 netconf.xsd，而非 NETCONF XML 报文实例；P0 不实现 XSD 验证器，且用户明确将 XSD 完整模块列为 NA。input 有意为空，以避免把 schema 冒充报文；准确源范围在清单文档记录。"
+  },
+  {
+    "case_id": "rfc6241-na-appendix-c-ietf-netconf-yang",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {"rfc": "RFC 6241", "section": "附录 C"},
+    "input": "",
+    "expected": {"status": "na"},
+    "na_reason": "附录 C 是完整 ietf-netconf YANG 模块而非 XML 报文，含 P0 外操作、feature、extension、anyxml 等内容；用户明确将 YANG 完整模块列为 NA。input 有意为空，不能把非 XML 文本伪装成 P0 XML fixture。"
+  },
+  {
+    "case_id": "rfc6241-na-e-1-3-validate-candidate",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {"rfc": "RFC 6241", "section": "附录 E.1.3"},
+    "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <validate><source><candidate/></source></validate>\n</rpc>",
+    "expected": {"status": "na"},
+    "na_reason": "附录 E 的此独立请求仍调用 P0 明确排除的 validate；出现 candidate/source 不改变操作类别。"
+  },
+  {
+    "case_id": "rfc6241-na-e-1-4-confirmed-commit",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {"rfc": "RFC 6241", "section": "附录 E.1.4"},
+    "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <commit><confirmed/><confirm-timeout>120</confirm-timeout></commit>\n</rpc>",
+    "expected": {"status": "na"},
+    "na_reason": "该附录示例调用带 confirmed/confirm-timeout 的 commit，属于 P0 外 confirmed-commit 能力和真实设备回滚语义。"
+  },
+  {
+    "case_id": "rfc6241-na-e-1-6-confirming-commit",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {"rfc": "RFC 6241", "section": "附录 E.1.6"},
+    "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <commit/>\n</rpc>",
+    "expected": {"status": "na"},
+    "na_reason": "该独立请求用于确认此前的 persistent confirmed commit；即使 XML 仅为空 commit，操作本身仍明确超出 P0。"
+  }
+]

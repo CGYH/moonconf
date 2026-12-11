@@ -1,0 +1,17 @@
+{
+  "case_id": "rfc7950-7-8-7-list",
+  "category": "normal",
+  "kind": "yangxml",
+  "standard": {
+    "rfc": "RFC 7950",
+    "section": "7.8.7"
+  },
+  "input": "<user>\n  <name>fred</name>\n  <type>admin</type>\n  <full-name>Fred Flintstone</full-name>\n</user>",
+  "expected": {
+    "status": "success",
+    "root_name": "user",
+    "namespace_uri": ""
+  },
+  "na_reason": null,
+  "yang": "list user {\n  key \"name\";\n  config true;\n  description\n    \"This is a list of users in the system.\";\n\n  leaf name {\n    type string;\n  }\n  leaf type {\n    type string;\n  }\n  leaf full-name {\n    type string;\n  }\n}"
+}

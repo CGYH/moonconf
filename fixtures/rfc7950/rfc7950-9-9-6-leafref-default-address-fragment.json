@@ -1,0 +1,21 @@
+{
+  "case_id": "rfc7950-9-9-6-leafref-default-address-fragment",
+  "category": "normal",
+  "kind": "yangxml-fragment",
+  "fragment": true,
+  "standard": {
+    "rfc": "RFC 7950",
+    "section": "9.9.6"
+  },
+  "input": "<interface>\n  <name>eth0</name>\n  <admin-status>up</admin-status>\n  <address>\n    <ip>192.0.2.1</ip>\n  </address>\n  <address>\n    <ip>192.0.2.2</ip>\n  </address>\n</interface>\n<interface>\n  <name>lo</name>\n  <admin-status>up</admin-status>\n  <address>\n    <ip>127.0.0.1</ip>\n  </address>\n</interface>\n\n<default-address>\n  <ifname>eth0</ifname>\n  <address>192.0.2.2</address>\n</default-address>",
+  "expected": {
+    "status": "success",
+    "fragment_roots": [
+      {"root_name": "interface", "namespace_uri": ""},
+      {"root_name": "interface", "namespace_uri": ""},
+      {"root_name": "default-address", "namespace_uri": ""}
+    ]
+  },
+  "na_reason": null,
+  "yang": "list interface {\n  key \"name\";\n  leaf name {\n    type string;\n  }\n  leaf admin-status {\n    type admin-status;\n  }\n  list address {\n    key \"ip\";\n    leaf ip {\n      type yang:ip-address;\n    }\n  }\n}\n\ncontainer default-address {\n  leaf ifname {\n    type leafref {\n      path \"../../interface/name\";\n    }\n  }\n  leaf address {\n    type leafref {\n      path \"../../interface[name = current()/../ifname]\"\n         + \"/address/ip\";\n    }\n  }\n}"
+}

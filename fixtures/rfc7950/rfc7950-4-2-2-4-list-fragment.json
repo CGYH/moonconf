@@ -1,0 +1,21 @@
+{
+  "case_id": "rfc7950-4-2-2-4-list-fragment",
+  "category": "normal",
+  "kind": "yangxml-fragment",
+  "fragment": true,
+  "standard": {
+    "rfc": "RFC 7950",
+    "section": "4.2.2.4"
+  },
+  "input": "<user>\n  <name>glocks</name>\n  <full-name>Goldie Locks</full-name>\n  <class>intruder</class>\n</user>\n<user>\n  <name>snowey</name>\n  <full-name>Snow White</full-name>\n  <class>free-loader</class>\n</user>\n<user>\n  <name>rzell</name>\n  <full-name>Rapun Zell</full-name>\n  <class>tower</class>\n</user>",
+  "expected": {
+    "status": "success",
+    "fragment_roots": [
+      {"root_name": "user", "namespace_uri": ""},
+      {"root_name": "user", "namespace_uri": ""},
+      {"root_name": "user", "namespace_uri": ""}
+    ]
+  },
+  "na_reason": null,
+  "yang": "list user {\n  key \"name\";\n  leaf name {\n    type string;\n  }\n  leaf full-name {\n    type string;\n  }\n  leaf class {\n    type string;\n  }\n}"
+}

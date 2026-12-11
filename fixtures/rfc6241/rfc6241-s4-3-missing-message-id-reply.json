@@ -1,0 +1,9 @@
+{
+  "case_id": "rfc6241-s4-3-missing-message-id-reply",
+  "category": "normal",
+  "kind": "netconf",
+  "standard": {"rfc": "RFC 6241", "section": "§4.3"},
+  "input": "<rpc-reply xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <rpc-error>\n    <error-type>rpc</error-type>\n    <error-tag>missing-attribute</error-tag>\n    <error-severity>error</error-severity>\n    <error-info>\n      <bad-attribute>message-id</bad-attribute>\n      <bad-element>rpc</bad-element>\n    </error-info>\n  </rpc-error>\n</rpc-reply>",
+  "expected": {"status": "protocol_error", "message_types": ["rpc-reply"], "error_tags": ["missing-attribute"], "bad_attribute": "message-id"},
+  "na_reason": null
+}

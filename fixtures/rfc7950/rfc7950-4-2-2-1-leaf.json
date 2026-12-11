@@ -1,0 +1,17 @@
+{
+  "case_id": "rfc7950-4-2-2-1-leaf",
+  "category": "normal",
+  "kind": "yangxml",
+  "standard": {
+    "rfc": "RFC 7950",
+    "section": "4.2.2.1"
+  },
+  "input": "<host-name>my.example.com</host-name>",
+  "expected": {
+    "status": "success",
+    "root_name": "host-name",
+    "namespace_uri": ""
+  },
+  "na_reason": null,
+  "yang": "leaf host-name {\n  type string;\n  description\n    \"Hostname for this system.\";\n}"
+}

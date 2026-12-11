@@ -1,0 +1,9 @@
+{
+  "case_id": "rfc6241-s7-7-get-stats-exchange",
+  "category": "normal",
+  "kind": "netconf",
+  "standard": {"rfc": "RFC 6241", "section": "§7.7"},
+  "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <get>\n    <filter type=\"subtree\">\n      <top xmlns=\"http://example.com/schema/1.2/stats\">\n        <interfaces><interface><ifName>eth0</ifName></interface></interfaces>\n      </top>\n    </filter>\n  </get>\n</rpc>\n]]>]]>\n<rpc-reply message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <data>\n    <top xmlns=\"http://example.com/schema/1.2/stats\">\n      <interfaces><interface><ifName>eth0</ifName><ifInOctets>45621</ifInOctets><ifOutOctets>774344</ifOutOctets></interface></interfaces>\n    </top>\n  </data>\n</rpc-reply>\n]]>]]>",
+  "expected": {"status": "success", "message_types": ["rpc", "rpc-reply"], "operation": "get", "message_id": "101", "content_match": "ifName=eth0", "if_in_octets": "45621", "if_out_octets": "774344"},
+  "na_reason": null
+}

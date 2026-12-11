@@ -1,0 +1,9 @@
+{
+  "case_id": "rfc6241-e-1-3-edit-config-candidate",
+  "category": "normal",
+  "kind": "netconf",
+  "standard": {"rfc": "RFC 6241", "section": "附录 E.1.3"},
+  "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <edit-config>\n    <target><candidate/></target>\n    <config>\n      <!-- place incoming configuration changes here -->\n    </config>\n  </edit-config>\n</rpc>",
+  "expected": {"status": "success", "message_types": ["rpc"], "operation": "edit-config", "message_id": "101", "target": "candidate", "edit_operation": "merge"},
+  "na_reason": null
+}

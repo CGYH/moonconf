@@ -1,0 +1,9 @@
+{
+  "case_id": "rfc6241-s6-4-2-empty-filter-exchange",
+  "category": "normal",
+  "kind": "netconf",
+  "standard": {"rfc": "RFC 6241", "section": "§6.4.2"},
+  "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <get>\n    <filter type=\"subtree\">\n    </filter>\n  </get>\n</rpc>\n]]>]]>\n<rpc-reply message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <data>\n  </data>\n</rpc-reply>\n]]>]]>",
+  "expected": {"status": "success", "message_types": ["rpc", "rpc-reply"], "operation": "get", "message_id": "101", "filter_type": "subtree", "data_empty": true},
+  "na_reason": null
+}

@@ -1,0 +1,9 @@
+{
+  "case_id": "rfc6241-s7-5-lock-denied-exchange",
+  "category": "normal",
+  "kind": "netconf",
+  "standard": {"rfc": "RFC 6241", "section": "§7.5"},
+  "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <lock><target><running/></target></lock>\n</rpc>\n]]>]]>\n<rpc-reply message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <rpc-error> <!-- lock failed -->\n    <error-type>protocol</error-type>\n    <error-tag>lock-denied</error-tag>\n    <error-severity>error</error-severity>\n    <error-message>Lock failed, lock is already held</error-message>\n    <error-info>\n      <session-id>454</session-id>\n      <!-- lock is held by NETCONF session 454 -->\n    </error-info>\n  </rpc-error>\n</rpc-reply>\n]]>]]>",
+  "expected": {"status": "protocol_error", "message_types": ["rpc", "rpc-reply"], "operation": "lock", "message_id": "101", "target": "running", "error_tags": ["lock-denied"], "session_id": "454"},
+  "na_reason": null
+}

@@ -1,0 +1,9 @@
+{
+  "case_id": "rfc6241-s4-3-multiple-errors",
+  "category": "normal",
+  "kind": "netconf",
+  "standard": {"rfc": "RFC 6241", "section": "§4.3"},
+  "input": "<rpc-reply message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" xmlns:xc=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <rpc-error>\n    <error-type>application</error-type>\n    <error-tag>invalid-value</error-tag>\n    <error-severity>error</error-severity>\n    <error-path xmlns:t=\"http://example.com/schema/1.2/config\">/t:top/t:interface[t:name=\"Ethernet0/0\"]/t:mtu</error-path>\n    <error-message xml:lang=\"en\">MTU value 25000 is not within range 256..9192</error-message>\n  </rpc-error>\n  <rpc-error>\n    <error-type>application</error-type>\n    <error-tag>invalid-value</error-tag>\n    <error-severity>error</error-severity>\n    <error-path xmlns:t=\"http://example.com/schema/1.2/config\">/t:top/t:interface[t:name=\"Ethernet1/0\"]/t:address/t:name</error-path>\n    <error-message xml:lang=\"en\">Invalid IP address for interface Ethernet1/0</error-message>\n  </rpc-error>\n</rpc-reply>",
+  "expected": {"status": "protocol_error", "message_types": ["rpc-reply"], "message_id": "101", "error_tags": ["invalid-value", "invalid-value"], "error_count": 2},
+  "na_reason": null
+}

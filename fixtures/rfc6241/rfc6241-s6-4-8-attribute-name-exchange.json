@@ -1,0 +1,9 @@
+{
+  "case_id": "rfc6241-s6-4-8-attribute-name-exchange",
+  "category": "normal",
+  "kind": "netconf",
+  "standard": {"rfc": "RFC 6241", "section": "§6.4.8"},
+  "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <get>\n    <filter type=\"subtree\">\n      <t:top xmlns:t=\"http://example.com/schema/1.2/stats\">\n        <t:interfaces><t:interface t:ifName=\"eth0\"/></t:interfaces>\n      </t:top>\n    </filter>\n  </get>\n</rpc>\n]]>]]>\n<rpc-reply message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <data>\n    <t:top xmlns:t=\"http://example.com/schema/1.2/stats\">\n      <t:interfaces>\n        <t:interface t:ifName=\"eth0\"><t:ifInOctets>45621</t:ifInOctets><t:ifOutOctets>774344</t:ifOutOctets></t:interface>\n      </t:interfaces>\n    </t:top>\n  </data>\n</rpc-reply>\n]]>]]>",
+  "expected": {"status": "success", "message_types": ["rpc", "rpc-reply"], "operation": "get", "message_id": "101", "attribute_match": "t:ifName=eth0", "if_in_octets": "45621", "if_out_octets": "774344"},
+  "na_reason": null
+}

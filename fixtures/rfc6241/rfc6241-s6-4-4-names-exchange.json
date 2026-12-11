@@ -1,0 +1,9 @@
+{
+  "case_id": "rfc6241-s6-4-4-names-exchange",
+  "category": "normal",
+  "kind": "netconf",
+  "standard": {"rfc": "RFC 6241", "section": "§6.4.4"},
+  "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <get-config>\n    <source><running/></source>\n    <filter type=\"subtree\">\n      <top xmlns=\"http://example.com/schema/1.2/config\">\n        <users><user><name/></user></users>\n      </top>\n    </filter>\n  </get-config>\n</rpc>\n]]>]]>\n<rpc-reply message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <data>\n    <top xmlns=\"http://example.com/schema/1.2/config\">\n      <users>\n        <user><name>root</name></user>\n        <user><name>fred</name></user>\n        <user><name>barney</name></user>\n      </users>\n    </top>\n  </data>\n</rpc-reply>\n]]>]]>",
+  "expected": {"status": "success", "message_types": ["rpc", "rpc-reply"], "operation": "get-config", "message_id": "101", "source": "running", "selected_names": ["root", "fred", "barney"]},
+  "na_reason": null
+}

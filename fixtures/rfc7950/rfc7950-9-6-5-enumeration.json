@@ -1,0 +1,17 @@
+{
+  "case_id": "rfc7950-9-6-5-enumeration",
+  "category": "normal",
+  "kind": "yangxml",
+  "standard": {
+    "rfc": "RFC 7950",
+    "section": "9.6.5"
+  },
+  "input": "<myenum>seven</myenum>",
+  "expected": {
+    "status": "success",
+    "root_name": "myenum",
+    "namespace_uri": ""
+  },
+  "na_reason": null,
+  "yang": "leaf myenum {\n  type enumeration {\n    enum zero;\n    enum one;\n    enum seven {\n      value 7;\n    }\n  }\n}"
+}

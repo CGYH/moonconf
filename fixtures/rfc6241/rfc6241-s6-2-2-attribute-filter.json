@@ -1,0 +1,9 @@
+{
+  "case_id": "rfc6241-s6-2-2-attribute-filter",
+  "category": "normal",
+  "kind": "netconf",
+  "standard": {"rfc": "RFC 6241", "section": "§6.2.2"},
+  "input": "<filter type=\"subtree\">\n  <t:top xmlns:t=\"http://example.com/schema/1.2/config\">\n    <t:interfaces>\n      <t:interface t:ifName=\"eth0\"/>\n    </t:interfaces>\n  </t:top>\n</filter>",
+  "expected": {"status": "success", "message_types": ["filter"], "filter_type": "subtree", "attribute_match": "t:ifName=eth0"},
+  "na_reason": null
+}

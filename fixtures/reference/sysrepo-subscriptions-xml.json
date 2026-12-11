@@ -1,0 +1,21 @@
+{
+  "case_id": "reference-sysrepo-subscriptions-xml",
+  "category": "reference",
+  "kind": "xml",
+  "standard": null,
+  "reference": {
+    "project": "sysrepo/sysrepo",
+    "url": "https://github.com/sysrepo/sysrepo/blob/fe58e2b46f617bd4e13ce986cd54db6e418f3bcf/examples/notifd/example_sn_data.xml",
+    "commit": "fe58e2b46f617bd4e13ce986cd54db6e418f3bcf",
+    "license": "BSD-3-Clause",
+    "verified": true,
+    "path": "examples/notifd/example_sn_data.xml",
+    "license_notice": "fixtures/NOTICE.md",
+    "license_text": "fixtures/licenses/sysrepo-LICENSE"
+  },
+  "input": "<subscriptions xmlns=\"urn:ietf:params:xml:ns:yang:ietf-subscribed-notifications\">\n  <receiver-instances xmlns=\"urn:ietf:params:xml:ns:yang:ietf-subscribed-notif-receivers\">\n    <receiver-instance>\n      <name>my-udp-receiver</name>\n      <udp-notif-receiver xmlns=\"urn:ietf:params:xml:ns:yang:ietf-udp-notif-transport\">\n        <remote-address>127.0.0.1</remote-address>\n        <remote-port>47950</remote-port>\n        <enable-segmentation>true</enable-segmentation>\n        <max-segment-size>1400</max-segment-size>\n      </udp-notif-receiver>\n    </receiver-instance>\n  </receiver-instances>\n  <subscription>\n    <id>1</id>\n    <stream>NETCONF</stream>\n    <transport xmlns:unt=\"urn:ietf:params:xml:ns:yang:ietf-udp-notif-transport\">unt:udp-notif</transport>\n    <receivers>\n      <receiver>\n        <name>recv1</name>\n        <receiver-instance-ref xmlns=\"urn:ietf:params:xml:ns:yang:ietf-subscribed-notif-receivers\">my-udp-receiver</receiver-instance-ref>\n      </receiver>\n    </receivers>\n  </subscription>\n</subscriptions>\n",
+  "expected": {"status": "success", "root_name": "subscriptions", "namespace_uri": "urn:ietf:params:xml:ns:yang:ietf-subscribed-notifications", "subscription_id": "1", "receiver_name": "recv1"},
+  "na_reason": null,
+  "input_size": {"text_chars": 1031},
+  "source_note": "仅用于通用命名空间 XML 解析交叉验证；不实现或声明 notification/event 流语义。"
+}

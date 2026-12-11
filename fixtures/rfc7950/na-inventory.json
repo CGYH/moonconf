@@ -1,0 +1,520 @@
+[
+  {
+    "case_id": "rfc7950-4-2-8-augment",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "4.2.8"
+    },
+    "input": "<user>\n  <name>alicew</name>\n  <full-name>Alice N. Wonderland</full-name>\n  <class>drop-out</class>\n  <other:uid>1024</other:uid>\n</user>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "示例用于 augment 及 when，二者不属于本批 P0 YANG/XML 映射；此外原文未绑定 other 前缀，不能作为独立的命名空间良构文档。"
+  },
+  {
+    "case_id": "rfc7950-4-2-9-rpc-request",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "4.2.9"
+    },
+    "input": "<rpc message-id=\"101\"\n     xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <activate-software-image xmlns=\"http://example.com/system\">\n    <image-name>example-fw-2.3</image-name>\n  </activate-software-image>\n</rpc>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "这是 YANG rpc 定义对应的操作调用，不是 container/leaf/list 等数据节点的独立 yangxml 映射；rpc 语句建模超出本批 P0。"
+  },
+  {
+    "case_id": "rfc7950-4-2-9-rpc-reply",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "4.2.9"
+    },
+    "input": "<rpc-reply message-id=\"101\"\n           xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <status xmlns=\"http://example.com/system\">\n    The image example-fw-2.3 is being installed.\n  </status>\n</rpc-reply>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "这是 YANG rpc output 的回复示例，依赖 rpc 语句及 output 语义，不属于本批 P0 数据节点 yangxml 映射。"
+  },
+  {
+    "case_id": "rfc7950-4-2-9-action-request",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "4.2.9"
+    },
+    "input": "<rpc message-id=\"102\"\n     xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <action xmlns=\"urn:ietf:params:xml:ns:yang:1\">\n    <interface xmlns=\"http://example.com/system\">\n      <name>eth1</name>\n      <ping>\n        <destination>192.0.2.1</destination>\n      </ping>\n    </interface>\n  </action>\n</rpc>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "示例核心是 list 节点上的 action 调用；action 及其 input 映射超出本批 P0，不能因其中含 list/leaf 就记为 P0。"
+  },
+  {
+    "case_id": "rfc7950-4-2-9-action-reply",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "4.2.9"
+    },
+    "input": "<rpc-reply message-id=\"102\"\n           xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\"\n           xmlns:sys=\"http://example.com/system\">\n  <sys:packet-loss>60</sys:packet-loss>\n</rpc-reply>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "这是 action output 的 rpc-reply，依赖范围外 action 语句及操作输出上下文，不作为独立 P0 数据实例。"
+  },
+  {
+    "case_id": "rfc7950-4-2-10-notification",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "4.2.10"
+    },
+    "input": "<notification\n    xmlns=\"urn:ietf:params:netconf:capability:notification:1.0\">\n  <eventTime>2007-09-01T10:00:00Z</eventTime>\n  <link-failure xmlns=\"urn:example:system\">\n    <if-name>so-1/2/3.0</if-name>\n    <if-admin-status>up</if-admin-status>\n    <if-oper-status>down</if-oper-status>\n  </link-failure>\n</notification>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "notification 与事件流明确超出 P0，且该例依赖 RFC 5277 notification 信封。"
+  },
+  {
+    "case_id": "rfc7950-5-1-2-1-edit-config",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "5.1.2.1"
+    },
+    "input": "<rpc message-id=\"101\"\n     xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\"\n     xmlns:nc=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <edit-config>\n    <target>\n      <running/>\n    </target>\n    <config>\n      <system xmlns=\"urn:example:config\">\n        <!-- system data here -->\n      </system>\n      <routing xmlns=\"urn:example:config\">\n        <!-- routing data here -->\n      </routing>\n    </config>\n  </edit-config>\n</rpc>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "这是含注释占位的完整 NETCONF edit-config 报文，不是独立 YANG 数据实例；本批仅登记 yangxml，操作报文应由 RFC 6241/操作 fixture 覆盖。"
+  },
+  {
+    "case_id": "rfc7950-6-4-1-1-notification-accessible-tree",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "6.4.1.1"
+    },
+    "input": "<a xmlns=\"urn:example:a\">\n  <b>\n    <id>1</id>\n  </b>\n  <b>\n    <id>2</id>\n    <down>\n      <reason>error</reason>\n    </down>\n  </b>\n</a>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "这是 notification down 的 accessible tree 视图，down 是范围外 notification 节点，不是普通配置/状态数据实例。"
+  },
+  {
+    "case_id": "rfc7950-6-4-1-1-action-input-accessible-tree",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "6.4.1.1"
+    },
+    "input": "<a xmlns=\"urn:example:a\">\n  <b>\n    <id>1</id>\n    <reset>\n      <delay>10</delay>\n    </reset>\n  </b>\n  <b>\n    <id>2</id>\n  </b>\n</a>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "这是 action reset 调用的 accessible tree，reset/delay 处于范围外 action input 上下文，不能当作普通 list 子节点映射。"
+  },
+  {
+    "case_id": "rfc7950-6-4-1-1-action-output-accessible-tree",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "6.4.1.1"
+    },
+    "input": "<a xmlns=\"urn:example:a\">\n  <b>\n    <id>1</id>\n    <reset>\n      <result>ok</result>\n    </reset>\n  </b>\n  <b>\n    <id>2</id>\n  </b>\n</a>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "这是 action output 的 accessible tree，依赖范围外 action 输出语义，不属于 P0 数据节点映射。"
+  },
+  {
+    "case_id": "rfc7950-6-4-1-1-top-level-notification",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "6.4.1.1"
+    },
+    "input": "<a xmlns=\"urn:example:a\">\n  <b>\n    <id>1</id>\n  </b>\n  <b>\n    <id>2</id>\n  </b>\n</a>\n<failure>\n  <b-ref>2</b-ref>\n</failure>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "示例用于顶层 notification failure 的 accessible tree，notification 超出 P0；原文同时含 a 与 failure 两个顶层元素及后续省略注释，不是单根完整文档。"
+  },
+  {
+    "case_id": "rfc7950-7-5-9-edit-config-delete-container",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "7.5.9"
+    },
+    "input": "<rpc message-id=\"101\"\n     xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\"\n     xmlns:nc=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <edit-config>\n    <target>\n      <running/>\n    </target>\n    <config>\n      <system xmlns=\"urn:example:config\">\n        <services>\n          <ssh nc:operation=\"delete\"/>\n        </services>\n      </system>\n    </config>\n  </edit-config>\n</rpc>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "这是带 nc:operation=delete 的 NETCONF edit-config 报文，并非纯 container 数据实例；本批 yangxml 根预期不适用，操作覆盖归 NETCONF fixture。"
+  },
+  {
+    "case_id": "rfc7950-7-6-8-edit-config-set-leaf",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "7.6.8"
+    },
+    "input": "<rpc message-id=\"101\"\n     xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\"\n     xmlns:nc=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <edit-config>\n    <target>\n      <running/>\n    </target>\n    <config>\n      <system xmlns=\"urn:example:config\">\n        <services>\n          <ssh>\n            <port>2022</port>\n          </ssh>\n        </services>\n      </system>\n    </config>\n  </edit-config>\n</rpc>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "这是设置 leaf 的完整 NETCONF edit-config 操作报文，不是独立 leaf 数据实例；本批不与 NETCONF 操作 fixture 重复计数。"
+  },
+  {
+    "case_id": "rfc7950-7-7-10-edit-config-merge-leaf-list",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "7.7.10"
+    },
+    "input": "<rpc message-id=\"101\"\n     xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\"\n     xmlns:nc=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <edit-config>\n    <target>\n      <running/>\n    </target>\n    <config>\n      <system xmlns=\"urn:example:config\">\n        <services>\n          <ssh>\n            <allow-user>eric</allow-user>\n          </ssh>\n        </services>\n      </system>\n    </config>\n  </edit-config>\n</rpc>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "这是 leaf-list 的 NETCONF edit-config merge 示例，根为 rpc 且语义是操作请求，不是独立 yangxml 数据实例。"
+  },
+  {
+    "case_id": "rfc7950-7-7-10-edit-config-insert-leaf-list",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "7.7.10"
+    },
+    "input": "<rpc message-id=\"102\"\n     xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\"\n     xmlns:nc=\"urn:ietf:params:xml:ns:netconf:base:1.0\"\n     xmlns:yang=\"urn:ietf:params:xml:ns:yang:1\">\n  <edit-config>\n    <target>\n      <running/>\n    </target>\n    <config>\n      <system xmlns=\"urn:example:config\">\n        <services>\n          <ssh>\n            <cipher nc:operation=\"create\"\n                    yang:insert=\"after\"\n                    yang:value=\"3des-cbc\">blowfish-cbc</cipher>\n          </ssh>\n        </services>\n      </system>\n    </config>\n  </edit-config>\n</rpc>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "该例是 ordered-by user leaf-list 的 NETCONF 插入操作，含 nc:operation、yang:insert 与 yang:value；不属于本批纯 YANG/XML 数据实例映射。"
+  },
+  {
+    "case_id": "rfc7950-7-8-3-1-unique-invalid-fragment",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "7.8.3.1"
+    },
+    "input": "<server>\n  <name>smtp</name>\n  <ip>192.0.2.1</ip>\n  <port>25</port>\n</server>\n\n<server>\n  <name>http</name>\n  <ip>192.0.2.1</ip>\n  <port>25</port>\n</server>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "该负例用于 unique 约束，而 unique 完整求值明确超出 P0；同时原文是两个并列 server 顶层元素的片段。"
+  },
+  {
+    "case_id": "rfc7950-7-8-3-1-unique-valid-fragment",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "7.8.3.1"
+    },
+    "input": "<server>\n  <name>smtp</name>\n  <ip>192.0.2.1</ip>\n  <port>25</port>\n</server>\n\n<server>\n  <name>http</name>\n  <ip>192.0.2.1</ip>\n</server>\n\n<server>\n  <name>ftp</name>\n  <ip>192.0.2.1</ip>\n</server>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "该正例的有效性依赖范围外 unique 求值；原文又是三个并列 server 顶层元素的片段，不能作为单一完整 P0 XML 文档。"
+  },
+  {
+    "case_id": "rfc7950-7-8-7-edit-config-create-list",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "7.8.7"
+    },
+    "input": "<rpc message-id=\"101\"\n     xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\"\n     xmlns:nc=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <edit-config>\n    <target>\n      <running/>\n    </target>\n    <config>\n      <system xmlns=\"urn:example:config\">\n        <user nc:operation=\"create\">\n          <name>barney</name>\n          <type>admin</type>\n          <full-name>Barney Rubble</full-name>\n        </user>\n      </system>\n    </config>\n  </edit-config>\n</rpc>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "这是创建 list entry 的 NETCONF edit-config 请求，含 nc:operation=create；本批仅将同节的纯 user 数据实例列为 normal。"
+  },
+  {
+    "case_id": "rfc7950-7-8-7-edit-config-edit-list",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "7.8.7"
+    },
+    "input": "<rpc message-id=\"102\"\n     xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\"\n     xmlns:nc=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <edit-config>\n    <target>\n      <running/>\n    </target>\n    <config>\n      <system xmlns=\"urn:example:config\">\n        <user>\n          <name>fred</name>\n          <type>superuser</type>\n        </user>\n      </system>\n    </config>\n  </edit-config>\n</rpc>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "这是修改 list entry 的 NETCONF edit-config 操作报文，不是独立 list 数据实例；操作语义由 NETCONF 测试另行覆盖。"
+  },
+  {
+    "case_id": "rfc7950-7-8-7-edit-config-insert-list",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "7.8.7"
+    },
+    "input": "<rpc message-id=\"101\"\n     xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\"\n     xmlns:nc=\"urn:ietf:params:xml:ns:netconf:base:1.0\"\n     xmlns:yang=\"urn:ietf:params:xml:ns:yang:1\">\n  <edit-config>\n    <target>\n      <running/>\n    </target>\n    <config>\n      <system xmlns=\"urn:example:config\"\n           xmlns:ex=\"urn:example:config\">\n        <user nc:operation=\"create\"\n              yang:insert=\"after\"\n              yang:key=\"[ex:first-name='fred']\n                        [ex:surname='flintstone']\">\n          <first-name>barney</first-name>\n          <surname>rubble</surname>\n          <type>admin</type>\n        </user>\n      </system>\n    </config>\n  </edit-config>\n</rpc>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "这是 ordered-by user list 的 NETCONF 插入请求，依赖 nc:operation、yang:insert 和 yang:key 操作属性，不是本批纯 list 映射。"
+  },
+  {
+    "case_id": "rfc7950-7-8-7-edit-config-move-list",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "7.8.7"
+    },
+    "input": "<rpc message-id=\"102\"\n     xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\"\n     xmlns:nc=\"urn:ietf:params:xml:ns:netconf:base:1.0\"\n     xmlns:yang=\"urn:ietf:params:xml:ns:yang:1\">\n  <edit-config>\n    <target>\n      <running/>\n    </target>\n    <config>\n      <system xmlns=\"urn:example:config\"\n           xmlns:ex=\"urn:example:config\">\n        <user nc:operation=\"merge\"\n              yang:insert=\"before\"\n              yang:key=\"[ex:name='fred']\n                        [ex:surname='flintstone']\">\n          <first-name>barney</first-name>\n          <surname>rubble</surname>\n        </user>\n      </system>\n    </config>\n  </edit-config>\n</rpc>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "这是 ordered-by user list 的 NETCONF 移动请求，操作属性及排序修改语义不属于本批纯 YANG/XML 数据实例。"
+  },
+  {
+    "case_id": "rfc7950-7-9-6-edit-config-choice-empty",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "7.9.6"
+    },
+    "input": "<rpc message-id=\"101\"\n     xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\"\n     xmlns:nc=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <edit-config>\n    <target>\n      <running/>\n    </target>\n    <config>\n      <system xmlns=\"urn:example:config\">\n        <protocol>\n          <udp nc:operation=\"create\"/>\n        </protocol>\n      </system>\n    </config>\n  </edit-config>\n</rpc>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "该例同时是 NETCONF edit-config 请求和使用范围外 empty 类型的 choice 切换示例，两个理由均使其不适用于本批 P0 yangxml normal fixture。"
+  },
+  {
+    "case_id": "rfc7950-7-10-4-anydata",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "7.10.4"
+    },
+    "input": "<logged-notification>\n  <time>2014-07-29T13:43:12Z</time>\n  <data>\n    <notification\n      xmlns=\"urn:ietf:params:xml:ns:netconf:notification:1.0\">\n      <eventTime>2014-07-29T13:43:01Z</eventTime>\n      <event xmlns=\"urn:example:event\">\n        <event-class>fault</event-class>\n        <reporting-entity>\n          <card>Ethernet0</card>\n        </reporting-entity>\n        <severity>major</severity>\n      </event>\n    </notification>\n  </data>\n</logged-notification>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "data 节点由 anydata 定义，anydata 不在 P0 数据节点范围；其内容还封装了范围外 notification。"
+  },
+  {
+    "case_id": "rfc7950-7-11-4-anyxml-default-prefix",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "7.11.4"
+    },
+    "input": "<html-info>\n  <p xmlns=\"http://www.w3.org/1999/xhtml\">\n    This is <em>very</em> cool.\n  </p>\n</html-info>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "html-info 是 anyxml 节点，anyxml 明确超出 P0；任意 XML 内容不能冒充已绑定 YANG schema 的数据节点。"
+  },
+  {
+    "case_id": "rfc7950-7-11-4-anyxml-explicit-prefix",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "7.11.4"
+    },
+    "input": "<html-info>\n  <x:p xmlns:x=\"http://www.w3.org/1999/xhtml\">\n    This is <x:em>very</x:em> cool.\n  </x:p>\n</html-info>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "这是同一 anyxml 值的另一种前缀编码；anyxml 超出 P0，前缀等价性不构成 P0 YANG/XML 映射用例。"
+  },
+  {
+    "case_id": "rfc7950-7-14-5-rpc-request",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "7.14.5"
+    },
+    "input": "<rpc message-id=\"101\"\n     xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <rock-the-house xmlns=\"urn:example:rock\">\n    <zip-code>27606-0100</zip-code>\n  </rock-the-house>\n</rpc>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "这是 YANG rpc rock-the-house 的输入调用，rpc 语句及 input 数据节点映射不属于本批 P0。"
+  },
+  {
+    "case_id": "rfc7950-7-14-5-rpc-reply",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "7.14.5"
+    },
+    "input": "<rpc-reply message-id=\"101\"\n           xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <ok/>\n</rpc-reply>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "这是 YANG rpc 无输出参数时的回复示例，依附于范围外 rpc 定义，不是独立 YANG 数据实例。"
+  },
+  {
+    "case_id": "rfc7950-7-15-3-action-request",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "7.15.3"
+    },
+    "input": "<rpc message-id=\"101\"\n     xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <action xmlns=\"urn:ietf:params:xml:ns:yang:1\">\n    <server xmlns=\"urn:example:server-farm\">\n      <name>apache-1</name>\n      <reset>\n        <reset-at>2014-07-29T13:42:00Z</reset-at>\n      </reset>\n    </server>\n  </action>\n</rpc>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "这是 action reset 的调用，依赖 action、YANG action 信封和 input 语义，均不属于本批 P0 数据节点映射。"
+  },
+  {
+    "case_id": "rfc7950-7-15-3-action-reply",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "7.15.3"
+    },
+    "input": "<rpc-reply message-id=\"101\"\n           xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <reset-finished-at xmlns=\"urn:example:server-farm\">\n    2014-07-29T13:42:12Z\n  </reset-finished-at>\n</rpc-reply>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "这是 action output 的 rpc-reply，reset-finished-at 只在范围外 action 输出上下文中定义。"
+  },
+  {
+    "case_id": "rfc7950-7-16-3-top-level-notification",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "7.16.3"
+    },
+    "input": "<notification\n  xmlns=\"urn:ietf:params:xml:ns:netconf:notification:1.0\">\n  <eventTime>2008-07-08T00:01:00Z</eventTime>\n  <event xmlns=\"urn:example:event\">\n    <event-class>fault</event-class>\n    <reporting-entity>\n      /ex:interface[ex:name='Ethernet0']\n    </reporting-entity>\n    <severity>major</severity>\n  </event>\n</notification>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "顶层 event 是 notification，notification/event 流超出 P0；ex 前缀上下文也未在该独立片段中给出。"
+  },
+  {
+    "case_id": "rfc7950-7-16-3-nested-notification",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "7.16.3"
+    },
+    "input": "<notification\n  xmlns=\"urn:ietf:params:xml:ns:netconf:notification:1.0\">\n  <eventTime>2008-07-08T00:01:00Z</eventTime>\n  <interfaces xmlns=\"urn:example:interface-module\">\n    <interface>\n      <name>eth1</name>\n      <interface-enabled>\n        <by-user>fred</by-user>\n      </interface-enabled>\n    </interface>\n  </interfaces>\n</notification>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "interface-enabled 是嵌套 notification；notification 与事件流超出 P0，不能按普通 container/list 子树处理。"
+  },
+  {
+    "case_id": "rfc7950-7-17-3-augment-list",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "7.17.3"
+    },
+    "input": "<interfaces xmlns=\"urn:example:interface-module\"\n            xmlns:ds0=\"urn:example:ds0\">\n  <ifEntry>\n    <ifIndex>1</ifIndex>\n    <ifDescr>Flintstone Inc Ethernet A562</ifDescr>\n    <ifType>ethernetCsmacd</ifType>\n    <ifMtu>1500</ifMtu>\n  </ifEntry>\n  <ifEntry>\n    <ifIndex>2</ifIndex>\n    <ifDescr>Flintstone Inc DS0</ifDescr>\n    <ifType>ds0</ifType>\n    <ds0:ds0ChannelNumber>1</ds0:ds0ChannelNumber>\n  </ifEntry>\n</interfaces>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "ds0ChannelNumber 来自带 when 的跨模块 augment；augment 与 when 完整求值均超出本批 P0，不能按原模块普通 list 子节点验收。"
+  },
+  {
+    "case_id": "rfc7950-7-17-3-augment-choice-existing-case",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "7.17.3"
+    },
+    "input": "<ex:system>\n  <ex:protocol>\n    <ex:tcp/>\n  </ex:protocol>\n</ex:system>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "示例用于 augment choice，且 tcp 使用 P0 外 empty 类型；原文还未声明 ex 前缀，不能作为独立命名空间良构文档。"
+  },
+  {
+    "case_id": "rfc7950-7-17-3-augment-choice-new-case",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "7.17.3"
+    },
+    "input": "<ex:system>\n  <ex:protocol>\n    <other:smtp/>\n  </ex:protocol>\n</ex:system>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "other:smtp 是 augment 新增的 case 节点，augment 与 empty 均超出 P0；原文还未绑定 ex 和 other 前缀，不是自足 XML 文档。"
+  },
+  {
+    "case_id": "rfc7950-9-9-6-leafref-key-fragment",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "9.9.6"
+    },
+    "input": "<interface>\n  <name>eth0</name>\n  <admin-status>up</admin-status>\n  <address>\n    <ip>192.0.2.1</ip>\n  </address>\n  <address>\n    <ip>192.0.2.2</ip>\n  </address>\n</interface>\n\n<packet-filter>\n  <if-name>eth0</if-name>\n  <filter-id>1</filter-id>\n  ...\n</packet-filter>\n<packet-filter>\n  <if-name>eth0</if-name>\n  <filter-id>2</filter-id>\n  ...\n</packet-filter>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "原文在两个 packet-filter 中使用文字省略号 ... 表示被省略的子节点内容，不能把占位符当作真实 P0 数据；多根片段形态本身不是 NA 理由。"
+  },
+  {
+    "case_id": "rfc7950-9-9-6-leafref-notification",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "9.9.6"
+    },
+    "input": "<notification\n  xmlns=\"urn:ietf:params:xml:ns:netconf:notification:1.0\">\n  <eventTime>2008-04-01T00:01:00Z</eventTime>\n  <link-failure xmlns=\"urn:example:system\">\n    <if-name>eth0</if-name>\n    <admin-status>up</admin-status>\n  </link-failure>\n</notification>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "虽然 leafref 属于 P0，但该 XML 是 notification link-failure 的通知实例；notification/event 流明确超出 P0。"
+  },
+  {
+    "case_id": "rfc7950-9-10-5-identityref-default-namespace",
+    "category": "NA",
+    "kind": "NA",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "9.10.5"
+    },
+    "input": "<crypto>aes</crypto>",
+    "expected": {
+      "status": "na"
+    },
+    "na_reason": "原文说明该 identityref 值使用默认命名空间，但独立片段没有 xmlns 声明，aes 的 urn:example:my-crypto 依赖外部上下文；不得自行补写默认命名空间。"
+  }
+]

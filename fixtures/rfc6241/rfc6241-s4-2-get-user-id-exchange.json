@@ -1,0 +1,9 @@
+{
+  "case_id": "rfc6241-s4-2-get-user-id-exchange",
+  "category": "normal",
+  "kind": "netconf",
+  "standard": {"rfc": "RFC 6241", "section": "§4.2"},
+  "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" xmlns:ex=\"http://example.net/content/1.0\" ex:user-id=\"fred\">\n  <get/>\n</rpc>\n]]>]]>\n<rpc-reply message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" xmlns:ex=\"http://example.net/content/1.0\" ex:user-id=\"fred\">\n  <data>\n    <!-- contents here... -->\n  </data>\n</rpc-reply>\n]]>]]>",
+  "expected": {"status": "success", "message_types": ["rpc", "rpc-reply"], "operation": "get", "message_id": "101", "returned_attributes": ["ex:user-id"]},
+  "na_reason": null
+}

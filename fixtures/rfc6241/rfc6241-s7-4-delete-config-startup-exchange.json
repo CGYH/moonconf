@@ -1,0 +1,9 @@
+{
+  "case_id": "rfc6241-s7-4-delete-config-startup-exchange",
+  "category": "normal",
+  "kind": "netconf",
+  "standard": {"rfc": "RFC 6241", "section": "§7.4"},
+  "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <delete-config>\n    <target><startup/></target>\n  </delete-config>\n</rpc>\n]]>]]>\n<rpc-reply message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <ok/>\n</rpc-reply>\n]]>]]>",
+  "expected": {"status": "success", "message_types": ["rpc", "rpc-reply"], "operation": "delete-config", "message_id": "101", "target": "startup", "reply_payload": "ok"},
+  "na_reason": null
+}

@@ -1,0 +1,9 @@
+{
+  "case_id": "rfc6241-s7-2-edit-config-delete-interface-exchange",
+  "category": "normal",
+  "kind": "netconf",
+  "standard": {"rfc": "RFC 6241", "section": "§7.2"},
+  "input": "<rpc message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <edit-config>\n    <target><running/></target>\n    <default-operation>none</default-operation>\n    <config xmlns:xc=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n      <top xmlns=\"http://example.com/schema/1.2/config\">\n        <interface xc:operation=\"delete\"><name>Ethernet0/0</name></interface>\n      </top>\n    </config>\n  </edit-config>\n</rpc>\n]]>]]>\n<rpc-reply message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <ok/>\n</rpc-reply>\n]]>]]>",
+  "expected": {"status": "success", "message_types": ["rpc", "rpc-reply"], "operation": "edit-config", "message_id": "101", "target": "running", "default_operation": "none", "edit_operation": "delete", "reply_payload": "ok"},
+  "na_reason": null
+}

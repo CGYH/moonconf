@@ -1,0 +1,21 @@
+{
+  "case_id": "rfc7950-4-2-2-2-leaf-list-fragment",
+  "category": "normal",
+  "kind": "yangxml-fragment",
+  "fragment": true,
+  "standard": {
+    "rfc": "RFC 7950",
+    "section": "4.2.2.2"
+  },
+  "input": "<domain-search>high.example.com</domain-search>\n<domain-search>low.example.com</domain-search>\n<domain-search>everywhere.example.com</domain-search>",
+  "expected": {
+    "status": "success",
+    "fragment_roots": [
+      {"root_name": "domain-search", "namespace_uri": ""},
+      {"root_name": "domain-search", "namespace_uri": ""},
+      {"root_name": "domain-search", "namespace_uri": ""}
+    ]
+  },
+  "na_reason": null,
+  "yang": "leaf-list domain-search {\n  type string;\n  description\n    \"List of domain names to search.\";\n}"
+}

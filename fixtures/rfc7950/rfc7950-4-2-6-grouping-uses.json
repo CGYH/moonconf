@@ -1,0 +1,17 @@
+{
+  "case_id": "rfc7950-4-2-6-grouping-uses",
+  "category": "normal",
+  "kind": "yangxml",
+  "standard": {
+    "rfc": "RFC 7950",
+    "section": "4.2.6"
+  },
+  "input": "<peer>\n  <destination>\n    <address>2001:db8::2</address>\n    <port>830</port>\n  </destination>\n</peer>",
+  "expected": {
+    "status": "success",
+    "root_name": "peer",
+    "namespace_uri": ""
+  },
+  "na_reason": null,
+  "yang": "grouping target {\n  leaf address {\n    type inet:ip-address;\n    description \"Target IP address.\";\n  }\n  leaf port {\n    type inet:port-number;\n    description \"Target port number.\";\n  }\n}\n\ncontainer peer {\n  container destination {\n    uses target;\n  }\n}"
+}

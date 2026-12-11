@@ -1,0 +1,9 @@
+{
+  "case_id": "rfc6241-s4-4-ok",
+  "category": "normal",
+  "kind": "netconf",
+  "standard": {"rfc": "RFC 6241", "section": "§4.4"},
+  "input": "<rpc-reply message-id=\"101\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <ok/>\n</rpc-reply>",
+  "expected": {"status": "success", "message_types": ["rpc-reply"], "message_id": "101", "reply_payload": "ok"},
+  "na_reason": null
+}

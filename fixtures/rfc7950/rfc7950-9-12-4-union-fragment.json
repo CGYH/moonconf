@@ -1,0 +1,30 @@
+{
+  "case_id": "rfc7950-9-12-4-union-fragment",
+  "category": "round-trip",
+  "kind": "yangxml-fragment",
+  "fragment": true,
+  "standard": {
+    "rfc": "RFC 7950",
+    "section": "9.12.4"
+  },
+  "input": "<filter>\n  <name>http</name>\n</filter>\n<outbound-filter>http</outbound-filter>",
+  "yang": "list filter { key name; leaf name { type string; } } leaf outbound-filter { type union { type leafref { path \"/filter/name\"; } type enumeration { enum default-filter; } } }",
+  "expected": {
+    "status": "success",
+    "fragment_roots": [
+      {
+        "root_name": "filter",
+        "namespace_uri": ""
+      },
+      {
+        "root_name": "outbound-filter",
+        "namespace_uri": ""
+      }
+    ],
+    "type": "union",
+    "value": "http",
+    "member_type": "leafref"
+  },
+  "na_reason": null,
+  "derivation": "input 和 yang 分别是 RFC 7950 §9.12.4 的连续 XML/YANG 原文；省略号只省略 list 的非关键节点。执行器仅补充标准 module 包装与空数据 namespace。该例验证词法与目标类型，不宣称完成 leafref 实例存在性求值。"
+}

@@ -1,0 +1,17 @@
+{
+  "case_id": "rfc7950-4-2-2-3-container",
+  "category": "normal",
+  "kind": "yangxml",
+  "standard": {
+    "rfc": "RFC 7950",
+    "section": "4.2.2.3"
+  },
+  "input": "<system>\n  <login>\n    <message>Good morning</message>\n  </login>\n</system>",
+  "expected": {
+    "status": "success",
+    "root_name": "system",
+    "namespace_uri": ""
+  },
+  "na_reason": null,
+  "yang": "container system {\n  container login {\n    leaf message {\n      type string;\n      description\n        \"Message given at start of login session.\";\n    }\n  }\n}"
+}

@@ -1,0 +1,17 @@
+{
+  "case_id": "rfc7950-7-5-9-container",
+  "category": "normal",
+  "kind": "yangxml",
+  "standard": {
+    "rfc": "RFC 7950",
+    "section": "7.5.9"
+  },
+  "input": "<system>\n  <services>\n    <ssh/>\n  </services>\n</system>",
+  "expected": {
+    "status": "success",
+    "root_name": "system",
+    "namespace_uri": ""
+  },
+  "na_reason": null,
+  "yang": "container system {\n  description\n    \"Contains various system parameters.\";\n  container services {\n    description\n      \"Configure externally available services.\";\n    container \"ssh\" {\n      presence \"Enables SSH\";\n      description\n        \"SSH service-specific configuration.\";\n      // more leafs, containers, and stuff here...\n    }\n  }\n}"
+}

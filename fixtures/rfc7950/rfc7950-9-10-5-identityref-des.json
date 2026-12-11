@@ -1,0 +1,17 @@
+{
+  "case_id": "rfc7950-9-10-5-identityref-des",
+  "category": "normal",
+  "kind": "yangxml",
+  "standard": {
+    "rfc": "RFC 7950",
+    "section": "9.10.5"
+  },
+  "input": "<crypto xmlns:des=\"urn:example:des\">des:des3</crypto>",
+  "expected": {
+    "status": "success",
+    "root_name": "crypto",
+    "namespace_uri": ""
+  },
+  "na_reason": null,
+  "yang": "leaf crypto {\n  type identityref {\n    base \"crypto:crypto-alg\";\n  }\n}"
+}

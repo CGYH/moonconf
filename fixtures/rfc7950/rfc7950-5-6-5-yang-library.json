@@ -1,0 +1,16 @@
+{
+  "case_id": "rfc7950-5-6-5-yang-library",
+  "category": "normal",
+  "kind": "yangxml",
+  "standard": {
+    "rfc": "RFC 7950",
+    "section": "5.6.5"
+  },
+  "input": "<modules-state\n    xmlns=\"urn:ietf:params:xml:ns:yang:ietf-yang-library\">\n  <module-set-id>ee1ecb017370cafd</module-set-id>\n  <module>\n    <name>a</name>\n    <revision>2015-01-01</revision>\n    <namespace>urn:example:a</namespace>\n    <feature>foo</feature>\n    <conformance-type>implement</conformance-type>\n  </module>\n  <module>\n    <name>b</name>\n    <revision>2015-04-04</revision>\n    <namespace>urn:example:b</namespace>\n    <conformance-type>implement</conformance-type>\n  </module>\n  <module>\n    <name>c</name>\n    <revision>2015-02-02</revision>\n    <namespace>urn:example:c</namespace>\n    <conformance-type>import</conformance-type>\n  </module>\n</modules-state>",
+  "expected": {
+    "status": "success",
+    "root_name": "modules-state",
+    "namespace_uri": "urn:ietf:params:xml:ns:yang:ietf-yang-library"
+  },
+  "na_reason": null
+}
