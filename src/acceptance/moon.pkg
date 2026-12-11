@@ -1,0 +1,10 @@
+import {
+  "CGYH/moonconf/src/diagnostic",
+  "CGYH/moonconf/src/netconf",
+  "CGYH/moonconf/src/operation",
+  "CGYH/moonconf/src/profile",
+  "CGYH/moonconf/src/xml",
+  "CGYH/moonconf/src/yang",
+  "CGYH/moonconf/src/yangxml",
+  "moonbitlang/core/debug",
+}

@@ -1,0 +1,210 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "CGYH/moonconf/src/acceptance"
+
+import {
+  "CGYH/moonconf/src/diagnostic",
+  "CGYH/moonconf/src/netconf",
+  "CGYH/moonconf/src/profile",
+  "CGYH/moonconf/src/xml",
+  "CGYH/moonconf/src/yang",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn fixture_descriptors() -> Array[FixtureDescriptor]
+
+pub fn render_acceptance_report(AcceptanceReport) -> String
+
+pub fn render_case_envelope(CaseResult, @profile.ToolchainEvidence) -> String
+
+pub fn render_fixture_manifest(Array[FixtureDescriptor]) -> String
+
+pub fn run_fixture(FixtureCase) -> CaseResult
+
+pub fn run_suite(Array[FixtureCase], @profile.ToolchainEvidence) -> AcceptanceReport
+
+pub fn test_categories() -> Array[TestCategory]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct AcceptanceReport {
+  results : Array[CaseResult]
+  categories : Array[CategorySummary]
+  profile : String
+  toolchain : @profile.ToolchainEvidence
+  toolchain_verified : Bool
+  diagnostics : Array[@diagnostic.Diagnostic]
+}
+pub fn AcceptanceReport::passed(Self) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CaseInput {
+  Yang(Array[@yang.YangSource])
+  Xml(@yang.YangSchema, @xml.XmlSource)
+  XmlFragments(@yang.YangSchema, @xml.XmlSource, Array[@xml.XmlSource])
+  XmlOnly(@xml.XmlSource)
+  Netconf(@netconf.NetconfSource)
+  NetconfXml(@netconf.NetconfSource)
+  NetconfFilter(@xml.XmlSource)
+  NoInput
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CaseProjection {
+  fields : Array[SemanticField]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CaseResult {
+  descriptor : FixtureDescriptor
+  input : CaseInput
+  status : CaseStatus
+  verdict : Verdict
+  result : CaseProjection?
+  protocol_errors : Array[@netconf.RpcError]
+  diagnostics : Array[@diagnostic.Diagnostic]
+  differences : Array[SemanticDifference]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CaseStatus {
+  Success
+  ProtocolError
+  LocalFailure
+  NotApplicable
+}
+pub fn CaseStatus::as_string(Self) -> String
+pub fn CaseStatus::from_string(String) -> Self?
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CategorySummary {
+  category : TestCategory
+  passed : Int32
+  failed : Int32
+  not_applicable : Int32
+  total : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Expectation {
+  Structured(ExpectedSemantic)
+  LocalFailure(@diagnostic.ErrorCode, Array[@diagnostic.DiagnosticField])
+  RoundTrip(RoundTripExpectation)
+  NotApplicable
+}
+pub fn Expectation::local_failure(@diagnostic.ErrorCode, context? : Array[@diagnostic.DiagnosticField]) -> Self
+pub fn Expectation::structured(CaseStatus, fields? : Array[SemanticField]) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ExpectedSemantic {
+  status : CaseStatus
+  fields : Array[SemanticField]
+}
+pub fn ExpectedSemantic::make(CaseStatus, fields? : Array[SemanticField]) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FixtureCase {
+  descriptor : FixtureDescriptor
+  input : CaseInput
+  expected : Expectation
+  limits : @profile.ProcessingLimits
+}
+pub fn FixtureCase::make(FixtureDescriptor, CaseInput, Expectation, limits? : @profile.ProcessingLimits) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FixtureDescriptor {
+  case_id : String
+  category : TestCategory
+  kind : FixtureKind
+  path : String
+  standard : StandardEvidence?
+  reference : ReferenceEvidence?
+  reproduction : String
+  na_reason : String?
+}
+pub fn FixtureDescriptor::make(String, TestCategory, FixtureKind, String, standard? : StandardEvidence?, reference? : ReferenceEvidence?, na_reason? : String?) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum FixtureKind {
+  Yang
+  YangXml
+  YangXmlFragment
+  Xml
+  Netconf
+  NotApplicable
+}
+pub fn FixtureKind::as_string(Self) -> String
+pub fn FixtureKind::from_string(String) -> Self?
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ReferenceEvidence {
+  project : String
+  url : String
+  commit : String
+  license : String
+  verified : Bool
+}
+pub fn ReferenceEvidence::make(String, String, String, String, Bool) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RoundTripExpectation {
+  status : CaseStatus
+  fields : Array[SemanticField]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SemanticDifference {
+  path : String
+  expected : String
+  actual : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SemanticField {
+  path : String
+  value : SemanticValue
+}
+pub fn SemanticField::make(String, SemanticValue) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SemanticValue {
+  Null
+  Text(String)
+  Boolean(Bool)
+  Number(String)
+  Int64Text(String)
+  List(Array[SemanticValue])
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct StandardEvidence {
+  rfc : String
+  section : String
+}
+pub fn StandardEvidence::make(String, String) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TestCategory {
+  Normal
+  Bounds
+  NotApplicable
+  Truncation
+  RoundTrip
+  Reference
+}
+pub fn TestCategory::as_string(Self) -> String
+pub fn TestCategory::from_string(String) -> Self?
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Verdict {
+  Pass
+  Fail
+  NotApplicable
+}
+pub fn Verdict::as_string(Self) -> String
+
+// Type aliases
+
+// Traits
