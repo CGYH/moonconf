@@ -1,0 +1,43 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  gates:
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [native, js, wasm, wasm-gc]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache MoonBit toolchain
+        uses: actions/cache@v4
+        with:
+          path: ~/.moon
+          key: moonbit-${{ runner.os }}-${{ hashFiles('.moonbit-version') }}
+      - name: Install pinned toolchain
+        run: bash .github/scripts/install-toolchain.sh
+      # A fresh ~/.moon has no registry index, so dependency resolution fails
+      # before any build starts ("module was not found in the registry").
+      # The cache step cannot be relied on: on a miss the index is empty.
+      - name: Update registry index
+        run: moon update
+      - name: Build
+        run: moon build --target ${{ matrix.target }}
+      - name: Check (deny warnings)
+        run: moon check --target all --deny-warn
+      - name: Format check
+        run: moon fmt --check
+      - name: Tests
+        run: moon test --target all
+      - name: Acceptance (native only)
+        if: matrix.target == 'native'
+        run: |
+          moon run cmd/moonconf --target native -- fixture rfc6241-hello
+          moon run cmd/moonconf --target native -- fixture rfc6241-get-config
+          moon run cmd/moonconf --target native -- fixture rfc6241-edit-config-error
+          moon run cmd/moonconf --target native -- acceptance
