@@ -1,0 +1,67 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "CGYH/moonconf/src/xml"
+
+import {
+  "CGYH/moonconf/src/diagnostic",
+  "CGYH/moonconf/src/profile",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn encode_document(XmlDocument, @profile.ProcessingLimits) -> String raise @diagnostic.MoonconfError
+
+pub fn encode_element(XmlElement, @profile.ProcessingLimits) -> String raise @diagnostic.MoonconfError
+
+pub fn parse_xml(XmlSource, @profile.ProcessingLimits) -> XmlDocument raise @diagnostic.MoonconfError
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct XmlAttribute {
+  name : XmlName
+  value : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum XmlContent {
+  Element(XmlElement)
+  Text(String)
+  CData(String)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct XmlDocument {
+  root : XmlElement
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct XmlElement {
+  name : XmlName
+  attributes : Array[XmlAttribute]
+  content : Array[XmlContent]
+  location : @diagnostic.SourceSpan?
+}
+pub fn XmlElement::attribute(Self, String) -> XmlAttribute?
+pub fn XmlElement::child(Self, String, String) -> Self?
+pub fn XmlElement::element_children(Self) -> Array[Self]
+pub fn XmlElement::text_content(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct XmlName {
+  namespace_uri : String
+  local_name : String
+  prefix : String?
+  qualified_name : String
+}
+pub fn XmlName::make(String, String, prefix? : String?) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct XmlSource {
+  name : String
+  text : String
+}
+
+// Type aliases
+
+// Traits
