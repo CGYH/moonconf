@@ -1,0 +1,109 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "CGYH/moonconf/src/netconf"
+
+import {
+  "CGYH/moonconf/src/diagnostic",
+  "CGYH/moonconf/src/operation",
+  "CGYH/moonconf/src/profile",
+  "CGYH/moonconf/src/xml",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const CLASSIC_DELIMITER : String = "]]>]]>"
+
+pub fn associate_reply(Rpc, RpcReply) -> RpcExchange raise @diagnostic.MoonconfError
+
+pub fn common_capabilities(Hello, Hello) -> Array[String]
+
+pub fn decode_frame(NetconfSource, @profile.ProcessingLimits) -> NetconfMessage raise @diagnostic.MoonconfError
+
+pub fn decode_frames(NetconfSource, @profile.ProcessingLimits) -> Array[NetconfMessage] raise @diagnostic.MoonconfError
+
+pub fn encode_frame(NetconfMessage, @profile.ProcessingLimits) -> String raise @diagnostic.MoonconfError
+
+pub fn encode_message(NetconfMessage, @profile.ProcessingLimits) -> String raise @diagnostic.MoonconfError
+
+pub fn make_rpc(String, @operation.Operation) -> Rpc raise @diagnostic.MoonconfError
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ErrorMessage {
+  text : String
+  language : String?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ErrorSeverity {
+  Error
+  Warning
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ErrorType {
+  Transport
+  Rpc
+  Protocol
+  Application
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Hello {
+  capabilities : Array[String]
+  session_id : String?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum NetconfMessage {
+  Hello(Hello)
+  Rpc(Rpc)
+  RpcReply(RpcReply)
+}
+pub fn NetconfMessage::semantic_eq(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) struct NetconfSource {
+  name : String
+  text : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Rpc {
+  message_id : String
+  operation : @operation.Operation
+  extensions : Array[@xml.XmlElement]
+  extension_attributes : Array[@xml.XmlAttribute]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RpcError {
+  error_type : ErrorType
+  error_tag : String
+  severity : ErrorSeverity
+  app_tag : String?
+  path : String?
+  message : ErrorMessage?
+  info : @xml.XmlElement?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RpcExchange {
+  request : Rpc
+  reply : RpcReply
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RpcReply {
+  message_id : String?
+  data : Array[@xml.XmlElement]
+  data_present : Bool
+  errors : Array[RpcError]
+  extensions : Array[@xml.XmlElement]
+  extension_attributes : Array[@xml.XmlAttribute]
+}
+
+// Type aliases
+
+// Traits
