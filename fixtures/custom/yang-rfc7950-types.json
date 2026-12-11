@@ -1,0 +1,301 @@
+[
+  {
+    "case_id": "custom-type-empty-content-invalid",
+    "category": "bounds",
+    "kind": "yangxml",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "9.11"
+    },
+    "input": "<enabled>not-empty</enabled>",
+    "yang": "leaf enabled { type empty; }",
+    "expected": {
+      "status": "local_failure",
+      "error_code": "YANG_VALUE_TYPE_ERROR",
+      "type": "empty",
+      "value": "not-empty",
+      "reason": "empty_contains_text"
+    },
+    "na_reason": null,
+    "derivation": "自造非法内容；依据 RFC 7950 §9.11 无值语义。"
+  },
+  {
+    "case_id": "custom-type-empty-whitespace-invalid",
+    "category": "bounds",
+    "kind": "yangxml",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "9.11"
+    },
+    "input": "<enabled> </enabled>",
+    "yang": "leaf enabled { type empty; }",
+    "expected": {
+      "status": "local_failure",
+      "error_code": "YANG_VALUE_TYPE_ERROR",
+      "type": "empty",
+      "value": " ",
+      "reason": "empty_contains_text"
+    },
+    "na_reason": null,
+    "derivation": "自造空白内容负例；空白文本仍是 empty 节点的内容。"
+  },
+  {
+    "case_id": "custom-type-union-int32-normal",
+    "category": "normal",
+    "kind": "yangxml",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "9.12.4"
+    },
+    "input": "<value>42</value>",
+    "yang": "leaf value { type union { type int32; type enumeration { enum unbounded; } } }",
+    "expected": {
+      "status": "success",
+      "type": "union",
+      "value": "42",
+      "member_type": "int32"
+    },
+    "na_reason": null,
+    "derivation": "RFC §9.12.4 的 int32/enumeration 成员组合；值、元素名、namespace 与 module 包装为自造。"
+  },
+  {
+    "case_id": "custom-type-union-enum-normal",
+    "category": "normal",
+    "kind": "yangxml",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "9.12.4"
+    },
+    "input": "<value>unbounded</value>",
+    "yang": "leaf value { type union { type int32; type enumeration { enum unbounded; } } }",
+    "expected": {
+      "status": "success",
+      "type": "union",
+      "value": "unbounded",
+      "member_type": "enumeration"
+    },
+    "na_reason": null,
+    "derivation": "RFC §9.12.4 的 int32/enumeration 成员组合；元素、namespace 与 module 包装为自造。"
+  },
+  {
+    "case_id": "custom-type-union-invalid",
+    "category": "bounds",
+    "kind": "yangxml",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "9.12.4"
+    },
+    "input": "<value>other</value>",
+    "yang": "leaf value { type union { type int32; type enumeration { enum unbounded; } } }",
+    "expected": {
+      "status": "local_failure",
+      "error_code": "YANG_VALUE_TYPE_ERROR",
+      "type": "union",
+      "value": "other",
+      "reason": "no_union_member_match",
+      "member_types": "int32,enumeration"
+    },
+    "na_reason": null,
+    "derivation": "RFC §9.12.4 成员组合上的自造非法值；不改变成员顺序。"
+  },
+  {
+    "case_id": "custom-type-union-empty-round-trip",
+    "category": "round-trip",
+    "kind": "yangxml",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "9.12"
+    },
+    "input": "<value/>",
+    "yang": "leaf value { type union { type empty; type string; } }",
+    "expected": {
+      "status": "success",
+      "type": "union",
+      "value": "",
+      "member_type": "empty"
+    },
+    "na_reason": null,
+    "derivation": "自造 empty+string union 往返；成员顺序确保空值匹配 empty。"
+  },
+  {
+    "case_id": "custom-type-union-typedef-round-trip",
+    "category": "round-trip",
+    "kind": "yangxml",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "9.12.1"
+    },
+    "input": "<value>100</value>",
+    "yang": "typedef threshold { type int32 { range \"0..100\"; } } leaf value { type union { type threshold; type enumeration { enum unbounded; } } }",
+    "expected": {
+      "status": "success",
+      "type": "union",
+      "value": "100",
+      "member_type": "int32"
+    },
+    "na_reason": null,
+    "derivation": "自造受限 typedef 成员与 enum 的 union；验证成员自身 range 保留且编码遵循成员类型。"
+  },
+  {
+    "case_id": "custom-type-union-typedef-invalid",
+    "category": "bounds",
+    "kind": "yangxml",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "9.12.1"
+    },
+    "input": "<value>101</value>",
+    "yang": "typedef threshold { type int32 { range \"0..100\"; } } leaf value { type union { type threshold; type enumeration { enum unbounded; } } }",
+    "expected": {
+      "status": "local_failure",
+      "error_code": "YANG_VALUE_TYPE_ERROR",
+      "type": "union",
+      "value": "101",
+      "reason": "no_union_member_match",
+      "member_types": "threshold,enumeration"
+    },
+    "na_reason": null,
+    "derivation": "自造受限 typedef 成员负例；101 超出 range，且不在枚举中。"
+  },
+  {
+    "case_id": "custom-type-instance-identifier-two-keys",
+    "category": "round-trip",
+    "kind": "yangxml",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "9.13.4"
+    },
+    "input": "<root xmlns=\"urn:example:system\" xmlns:ex=\"urn:example:system\"><enabled/><limit>unbounded</limit><target>/ex:root/ex:server[ex:ip='192.0.2.1'][ex:port='80'][ex:enabled='']</target></root>",
+    "yang": "module extended-fixture { yang-version 1.1; namespace \"urn:example:system\"; prefix ex; container root { leaf enabled { type empty; } leaf limit { type union { type int32; type enumeration { enum unbounded; } } } leaf target { type instance-identifier { require-instance false; } } leaf typed-target { type union { type instance-identifier; type string; } } list server { key \"ip port enabled\"; leaf ip { type string; } leaf port { type uint16; } leaf enabled { type empty; } } leaf-list cipher { type string; } container stats { list port { leaf index { type uint8; } } } } }",
+    "expected": {
+      "status": "success",
+      "type": "instance-identifier",
+      "value": "/ex:root/ex:server[ex:ip='192.0.2.1'][ex:port='80'][ex:enabled='']",
+      "path_steps": 2,
+      "path_namespace": "urn:example:system",
+      "path_key": "192.0.2.1",
+      "xpath_evaluation": false
+    },
+    "na_reason": null,
+    "derivation": "§9.13.4 双键路径词法加入 §9.13 的 empty 键 ''，并增加 target/root 包装、namespace 和 schema；这些组合均为显式派生，不是 RFC 连续原文。"
+  },
+  {
+    "case_id": "custom-type-instance-identifier-leaf-list",
+    "category": "normal",
+    "kind": "yangxml",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "9.13.4"
+    },
+    "input": "<root xmlns=\"urn:example:system\" xmlns:ex=\"urn:example:system\"><target>/ex:root/ex:cipher[.='blowfish-cbc']</target></root>",
+    "yang": "module extended-fixture { yang-version 1.1; namespace \"urn:example:system\"; prefix ex; container root { leaf enabled { type empty; } leaf limit { type union { type int32; type enumeration { enum unbounded; } } } leaf target { type instance-identifier { require-instance false; } } leaf typed-target { type union { type instance-identifier; type string; } } list server { key \"ip port enabled\"; leaf ip { type string; } leaf port { type uint16; } leaf enabled { type empty; } } leaf-list cipher { type string; } container stats { list port { leaf index { type uint8; } } } } }",
+    "expected": {
+      "status": "success",
+      "type": "instance-identifier",
+      "value": "/ex:root/ex:cipher[.='blowfish-cbc']",
+      "path_steps": 2,
+      "xpath_evaluation": false
+    },
+    "na_reason": null,
+    "derivation": "RFC §9.13.4 leaf-list 路径词法值与显式自造 schema/XML 包装组合。"
+  },
+  {
+    "case_id": "custom-type-instance-identifier-position",
+    "category": "normal",
+    "kind": "yangxml",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "9.13.4"
+    },
+    "input": "<root xmlns=\"urn:example:system\" xmlns:ex=\"urn:example:system\"><target>/ex:root/ex:stats/ex:port[3]</target></root>",
+    "yang": "module extended-fixture { yang-version 1.1; namespace \"urn:example:system\"; prefix ex; container root { leaf enabled { type empty; } leaf limit { type union { type int32; type enumeration { enum unbounded; } } } leaf target { type instance-identifier { require-instance false; } } leaf typed-target { type union { type instance-identifier; type string; } } list server { key \"ip port enabled\"; leaf ip { type string; } leaf port { type uint16; } leaf enabled { type empty; } } leaf-list cipher { type string; } container stats { list port { leaf index { type uint8; } } } } }",
+    "expected": {
+      "status": "success",
+      "type": "instance-identifier",
+      "value": "/ex:root/ex:stats/ex:port[3]",
+      "path_steps": 3,
+      "xpath_evaluation": false
+    },
+    "na_reason": null,
+    "derivation": "RFC §9.13.4 无键列表位置谓词的词法值与显式自造 schema/XML 包装组合；不验证目标实例是否存在。"
+  },
+  {
+    "case_id": "custom-type-instance-identifier-prefix-invalid",
+    "category": "bounds",
+    "kind": "yangxml",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "9.13.2"
+    },
+    "input": "<root xmlns=\"urn:example:system\"><target>/bad:root</target></root>",
+    "yang": "module extended-fixture { yang-version 1.1; namespace \"urn:example:system\"; prefix ex; container root { leaf enabled { type empty; } leaf limit { type union { type int32; type enumeration { enum unbounded; } } } leaf target { type instance-identifier { require-instance false; } } leaf typed-target { type union { type instance-identifier; type string; } } list server { key \"ip port enabled\"; leaf ip { type string; } leaf port { type uint16; } leaf enabled { type empty; } } leaf-list cipher { type string; } container stats { list port { leaf index { type uint8; } } } } }",
+    "expected": {
+      "status": "local_failure",
+      "error_code": "YANG_VALUE_TYPE_ERROR",
+      "type": "instance-identifier",
+      "value": "/bad:root",
+      "reason": "unknown_namespace_prefix:bad"
+    },
+    "na_reason": null,
+    "derivation": "自造未声明前缀负例；验证 §9.13.2 的 XML 命名空间约束。"
+  },
+  {
+    "case_id": "custom-type-instance-identifier-missing-key",
+    "category": "bounds",
+    "kind": "yangxml",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "9.13"
+    },
+    "input": "<root xmlns=\"urn:example:system\" xmlns:ex=\"urn:example:system\"><target>/ex:root/ex:server[ex:ip='192.0.2.1']</target></root>",
+    "yang": "module extended-fixture { yang-version 1.1; namespace \"urn:example:system\"; prefix ex; container root { leaf enabled { type empty; } leaf limit { type union { type int32; type enumeration { enum unbounded; } } } leaf target { type instance-identifier { require-instance false; } } leaf typed-target { type union { type instance-identifier; type string; } } list server { key \"ip port enabled\"; leaf ip { type string; } leaf port { type uint16; } leaf enabled { type empty; } } leaf-list cipher { type string; } container stats { list port { leaf index { type uint8; } } } } }",
+    "expected": {
+      "status": "local_failure",
+      "error_code": "YANG_VALUE_TYPE_ERROR",
+      "type": "instance-identifier",
+      "reason": "missing_key_predicate:port"
+    },
+    "na_reason": null,
+    "derivation": "自造三键列表缺少 port/enabled 的负例；首个缺失 key 为 port。"
+  },
+  {
+    "case_id": "custom-type-instance-identifier-position-invalid",
+    "category": "bounds",
+    "kind": "yangxml",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "9.13"
+    },
+    "input": "<root xmlns=\"urn:example:system\" xmlns:ex=\"urn:example:system\"><target>/ex:root/ex:server[0]</target></root>",
+    "yang": "module extended-fixture { yang-version 1.1; namespace \"urn:example:system\"; prefix ex; container root { leaf enabled { type empty; } leaf limit { type union { type int32; type enumeration { enum unbounded; } } } leaf target { type instance-identifier { require-instance false; } } leaf typed-target { type union { type instance-identifier; type string; } } list server { key \"ip port enabled\"; leaf ip { type string; } leaf port { type uint16; } leaf enabled { type empty; } } leaf-list cipher { type string; } container stats { list port { leaf index { type uint8; } } } } }",
+    "expected": {
+      "status": "local_failure",
+      "error_code": "YANG_VALUE_TYPE_ERROR",
+      "type": "instance-identifier",
+      "reason": "invalid_identifier:19"
+    },
+    "na_reason": null,
+    "derivation": "自造零位置与键列表组合负例；零首先违反 RFC §14 positive-integer-value 词法。"
+  },
+  {
+    "case_id": "custom-type-union-instance-identifier-round-trip",
+    "category": "round-trip",
+    "kind": "yangxml",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "9.12"
+    },
+    "input": "<root xmlns=\"urn:example:system\" xmlns:ex=\"urn:example:system\"><typed-target>/ex:root/ex:enabled</typed-target></root>",
+    "yang": "module extended-fixture { yang-version 1.1; namespace \"urn:example:system\"; prefix ex; container root { leaf enabled { type empty; } leaf limit { type union { type int32; type enumeration { enum unbounded; } } } leaf target { type instance-identifier { require-instance false; } } leaf typed-target { type union { type instance-identifier; type string; } } list server { key \"ip port enabled\"; leaf ip { type string; } leaf port { type uint16; } leaf enabled { type empty; } } leaf-list cipher { type string; } container stats { list port { leaf index { type uint8; } } } } }",
+    "expected": {
+      "status": "success",
+      "type": "union",
+      "value": "/ex:root/ex:enabled",
+      "member_type": "instance-identifier",
+      "path_steps": 2,
+      "xpath_evaluation": false
+    },
+    "na_reason": null,
+    "derivation": "自造 union 内嵌 instance-identifier 组合，验证 XML 命名空间上下文与语义往返。"
+  }
+]
