@@ -1,0 +1,17 @@
+.DS_Store
+_build/
+target/
+target
+.mooncakes/
+.moonagent/
+.scaffold/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+NEXT.md
+PROJECT.md
+README.mbt.md
+cmd/moonconf/debug_stage_a.mbt
+src/yang/probe_length_wbtest.mbt

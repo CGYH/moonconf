@@ -1,0 +1,52 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "CGYH/moonconf/src/profile"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const MOONC_BASELINE : String = "v1.0.0-rc1+3c0520448"
+
+pub const MOON_BASELINE : String = "0.1.20261126 (ccd306a)"
+
+pub fn p0_profile_name() -> String
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct P0Profile {
+  name : String
+  netconf_standard : String
+  yang_standard : String
+  supported : Array[String]
+  excluded : Array[String]
+}
+pub fn P0Profile::current() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ProcessingLimits {
+  max_text_chars : Int32
+  max_output_chars : Int32
+  max_xml_depth : Int32
+  max_yang_depth : Int32
+  max_xml_nodes : Int32
+  max_frames : Int32
+  max_errors : Int32
+}
+pub fn ProcessingLimits::default() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ToolchainEvidence {
+  moon : String
+  moonc : String
+  moonrun : String
+  core : String
+}
+pub fn ToolchainEvidence::expected_baseline() -> Self
+pub fn ToolchainEvidence::matches_baseline(Self) -> Bool
+
+// Type aliases
+
+// Traits

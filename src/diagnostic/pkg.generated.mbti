@@ -1,0 +1,81 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "CGYH/moonconf/src/diagnostic"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn input_limit_diagnostic(String, Int32, Int32, location? : SourceSpan?) -> Diagnostic
+
+// Errors
+#derive(@debug.Debug)
+pub(all) suberror MoonconfError {
+  Failure(Diagnostic)
+}
+pub fn MoonconfError::diagnostic(Self) -> Diagnostic
+pub fn MoonconfError::from_diagnostic(Diagnostic) -> Self
+pub fn MoonconfError::to_repr(Self) -> @debug.Repr
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Diagnostic {
+  code : ErrorCode
+  message_zh : String
+  location : SourceSpan?
+  cause : String?
+  context : Array[DiagnosticField]
+}
+pub fn Diagnostic::make(ErrorCode, String, location? : SourceSpan?, cause? : String?, context? : Array[DiagnosticField]) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DiagnosticField {
+  name : String
+  value : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ErrorCode {
+  InputLimitExceeded
+  YangSyntaxError
+  YangUnsupportedStatement
+  YangUnresolvedReference
+  XmlSyntaxError
+  XmlExternalResourceForbidden
+  YangXmlNamespaceMismatch
+  YangXmlKeyError
+  YangXmlChoiceConflict
+  YangValueTypeError
+  NetconfFrameTruncated
+  NetconfFramingUnsupported
+  NetconfNamespaceError
+  NetconfMessageIdError
+  NetconfCapabilityError
+  NetconfOperationUnsupported
+  NetconfOperationIncomplete
+  EditConfigOperationInvalid
+  OfflineExecutionUnavailable
+  RpcErrorIncomplete
+  RpcErrorEnumInvalid
+  FixtureEvidenceIncomplete
+  FixtureMismatch
+  FixtureNaJustificationRequired
+  ToolchainVersionUnverified
+}
+pub fn ErrorCode::as_string(Self) -> String
+pub fn ErrorCode::parse(String) -> Self?
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SourceSpan {
+  source_name : String
+  line : Int32?
+  column : Int32?
+  end_line : Int32?
+  end_column : Int32?
+}
+pub fn SourceSpan::at(String, Int32, Int32) -> Self
+pub fn SourceSpan::unknown(String) -> Self
+
+// Type aliases
+
+// Traits
