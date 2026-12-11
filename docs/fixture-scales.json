@@ -1,0 +1,1973 @@
+{
+  "environment": "native CLI on Windows; same audited fixtures used by all core targets",
+  "toolchain": {
+    "moon": "0.1.20261126 (ccd306a)",
+    "moonc": "v1.0.0-rc1+3c0520448",
+    "moonrun": "0.1.20261126 (ccd306a)",
+    "core": "v1.0.0-rc1+3c0520448",
+    "verified": true
+  },
+  "count": 245,
+  "fixtures": [
+    {
+      "case_id": "custom-yang-truncated-body",
+      "category": "truncation",
+      "path": "fixtures/custom/limits-truncation.json",
+      "text_chars": 127,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-xml-truncated-root",
+      "category": "truncation",
+      "path": "fixtures/custom/limits-truncation.json",
+      "text_chars": 25,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-yang-depth-limit",
+      "category": "bounds",
+      "path": "fixtures/custom/limits-truncation.json",
+      "text_chars": 185,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-xml-depth-limit",
+      "category": "bounds",
+      "path": "fixtures/custom/limits-truncation.json",
+      "text_chars": 32,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-xml-node-limit",
+      "category": "bounds",
+      "path": "fixtures/custom/limits-truncation.json",
+      "text_chars": 29,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-xml-text-limit",
+      "category": "bounds",
+      "path": "fixtures/custom/limits-truncation.json",
+      "text_chars": 19,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-netconf-frame-count-limit",
+      "category": "bounds",
+      "path": "fixtures/custom/limits-truncation.json",
+      "text_chars": 548,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-netconf-error-count-limit",
+      "category": "bounds",
+      "path": "fixtures/custom/limits-truncation.json",
+      "text_chars": 507,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-netconf-empty-capabilities",
+      "category": "bounds",
+      "path": "fixtures/custom/netconf-framing.json",
+      "text_chars": 125,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-netconf-reordered-capabilities",
+      "category": "normal",
+      "path": "fixtures/custom/netconf-framing.json",
+      "text_chars": 608,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-netconf-consecutive-frames",
+      "category": "normal",
+      "path": "fixtures/custom/netconf-framing.json",
+      "text_chars": 196,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-netconf-missing-delimiter",
+      "category": "truncation",
+      "path": "fixtures/custom/netconf-framing.json",
+      "text_chars": 106,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-netconf-message-id-missing",
+      "category": "bounds",
+      "path": "fixtures/custom/netconf-framing.json",
+      "text_chars": 72,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-netconf-message-id-mismatch",
+      "category": "bounds",
+      "path": "fixtures/custom/netconf-framing.json",
+      "text_chars": 190,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-operation-get-round-trip",
+      "category": "round-trip",
+      "path": "fixtures/custom/netconf-operations.json",
+      "text_chars": 173,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-operation-get-config-round-trip",
+      "category": "round-trip",
+      "path": "fixtures/custom/netconf-operations.json",
+      "text_chars": 209,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-operation-edit-merge-round-trip",
+      "category": "round-trip",
+      "path": "fixtures/custom/netconf-operations.json",
+      "text_chars": 286,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-operation-edit-replace-round-trip",
+      "category": "round-trip",
+      "path": "fixtures/custom/netconf-operations.json",
+      "text_chars": 294,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-operation-edit-create-round-trip",
+      "category": "round-trip",
+      "path": "fixtures/custom/netconf-operations.json",
+      "text_chars": 289,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-operation-edit-delete-round-trip",
+      "category": "round-trip",
+      "path": "fixtures/custom/netconf-operations.json",
+      "text_chars": 291,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-operation-copy-config-round-trip",
+      "category": "round-trip",
+      "path": "fixtures/custom/netconf-operations.json",
+      "text_chars": 168,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-operation-delete-config-round-trip",
+      "category": "round-trip",
+      "path": "fixtures/custom/netconf-operations.json",
+      "text_chars": 154,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-operation-lock-round-trip",
+      "category": "round-trip",
+      "path": "fixtures/custom/netconf-operations.json",
+      "text_chars": 127,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-operation-unlock-round-trip",
+      "category": "round-trip",
+      "path": "fixtures/custom/netconf-operations.json",
+      "text_chars": 135,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-operation-close-session-round-trip",
+      "category": "round-trip",
+      "path": "fixtures/custom/netconf-operations.json",
+      "text_chars": 104,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-operation-edit-invalid-enum",
+      "category": "bounds",
+      "path": "fixtures/custom/netconf-operations.json",
+      "text_chars": 291,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-rpc-error-all-fields",
+      "category": "normal",
+      "path": "fixtures/custom/netconf-rpc-errors.json",
+      "text_chars": 489,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-rpc-error-multiple-order",
+      "category": "normal",
+      "path": "fixtures/custom/netconf-rpc-errors.json",
+      "text_chars": 624,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-rpc-error-type-invalid",
+      "category": "bounds",
+      "path": "fixtures/custom/netconf-rpc-errors.json",
+      "text_chars": 232,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-rpc-error-severity-invalid",
+      "category": "bounds",
+      "path": "fixtures/custom/netconf-rpc-errors.json",
+      "text_chars": 240,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-yang-module-all-p0",
+      "category": "normal",
+      "path": "fixtures/custom/yang-core.json",
+      "text_chars": 671,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-yang-ast-round-trip",
+      "category": "round-trip",
+      "path": "fixtures/custom/yang-core.json",
+      "text_chars": 257,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-yang-import-missing",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-core.json",
+      "text_chars": 187,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-yang-include-missing",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-core.json",
+      "text_chars": 124,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-yang-typedef-missing",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-core.json",
+      "text_chars": 155,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-yang-grouping-missing",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-core.json",
+      "text_chars": 143,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-yang-import-cycle",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-core.json",
+      "text_chars": 117,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-yang-include-cycle",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-core.json",
+      "text_chars": 113,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-yang-typedef-cycle",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-core.json",
+      "text_chars": 214,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-yang-grouping-cycle",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-core.json",
+      "text_chars": 208,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-string-normal",
+      "category": "normal",
+      "path": "fixtures/custom/yang-other-types.json",
+      "text_chars": 31,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-string-invalid",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-other-types.json",
+      "text_chars": 29,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-boolean-normal",
+      "category": "normal",
+      "path": "fixtures/custom/yang-other-types.json",
+      "text_chars": 19,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-boolean-invalid",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-other-types.json",
+      "text_chars": 18,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-enumeration-normal",
+      "category": "normal",
+      "path": "fixtures/custom/yang-other-types.json",
+      "text_chars": 17,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-enumeration-invalid",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-other-types.json",
+      "text_chars": 19,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-bits-normal",
+      "category": "normal",
+      "path": "fixtures/custom/yang-other-types.json",
+      "text_chars": 25,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-bits-invalid",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-other-types.json",
+      "text_chars": 27,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-decimal64-precision-normal",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-other-types.json",
+      "text_chars": 35,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-decimal64-precision-invalid",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-other-types.json",
+      "text_chars": 36,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-binary-normal",
+      "category": "normal",
+      "path": "fixtures/custom/yang-other-types.json",
+      "text_chars": 19,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-binary-invalid",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-other-types.json",
+      "text_chars": 17,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-leafref-normal",
+      "category": "normal",
+      "path": "fixtures/custom/yang-other-types.json",
+      "text_chars": 43,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-leafref-invalid",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-other-types.json",
+      "text_chars": 43,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-identityref-normal",
+      "category": "normal",
+      "path": "fixtures/custom/yang-other-types.json",
+      "text_chars": 50,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-identityref-invalid",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-other-types.json",
+      "text_chars": 54,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-empty-content-invalid",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-rfc7950-types.json",
+      "text_chars": 28,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-empty-whitespace-invalid",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-rfc7950-types.json",
+      "text_chars": 20,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-union-int32-normal",
+      "category": "normal",
+      "path": "fixtures/custom/yang-rfc7950-types.json",
+      "text_chars": 17,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-union-enum-normal",
+      "category": "normal",
+      "path": "fixtures/custom/yang-rfc7950-types.json",
+      "text_chars": 24,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-union-invalid",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-rfc7950-types.json",
+      "text_chars": 20,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-union-empty-round-trip",
+      "category": "round-trip",
+      "path": "fixtures/custom/yang-rfc7950-types.json",
+      "text_chars": 8,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-union-typedef-round-trip",
+      "category": "round-trip",
+      "path": "fixtures/custom/yang-rfc7950-types.json",
+      "text_chars": 18,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-union-typedef-invalid",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-rfc7950-types.json",
+      "text_chars": 18,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-instance-identifier-two-keys",
+      "category": "round-trip",
+      "path": "fixtures/custom/yang-rfc7950-types.json",
+      "text_chars": 187,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-instance-identifier-leaf-list",
+      "category": "normal",
+      "path": "fixtures/custom/yang-rfc7950-types.json",
+      "text_chars": 123,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-instance-identifier-position",
+      "category": "normal",
+      "path": "fixtures/custom/yang-rfc7950-types.json",
+      "text_chars": 115,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-instance-identifier-prefix-invalid",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-rfc7950-types.json",
+      "text_chars": 66,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-instance-identifier-missing-key",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-rfc7950-types.json",
+      "text_chars": 124,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-instance-identifier-position-invalid",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-rfc7950-types.json",
+      "text_chars": 108,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-union-instance-identifier-round-trip",
+      "category": "round-trip",
+      "path": "fixtures/custom/yang-rfc7950-types.json",
+      "text_chars": 118,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-int8-bounds",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-signed-integers.json",
+      "text_chars": 54,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-int8-underflow",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-signed-integers.json",
+      "text_chars": 36,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-int8-overflow",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-signed-integers.json",
+      "text_chars": 35,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-int16-bounds",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-signed-integers.json",
+      "text_chars": 58,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-int16-underflow",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-signed-integers.json",
+      "text_chars": 38,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-int16-overflow",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-signed-integers.json",
+      "text_chars": 37,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-int32-bounds",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-signed-integers.json",
+      "text_chars": 68,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-int32-underflow",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-signed-integers.json",
+      "text_chars": 43,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-int32-overflow",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-signed-integers.json",
+      "text_chars": 42,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-int64-bounds",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-signed-integers.json",
+      "text_chars": 86,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-int64-underflow",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-signed-integers.json",
+      "text_chars": 52,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-int64-overflow",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-signed-integers.json",
+      "text_chars": 51,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-stage-a-range-typedef-round-trip",
+      "category": "round-trip",
+      "path": "fixtures/custom/yang-stage-a.json",
+      "text_chars": 43,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-stage-a-range-typedef-outside",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-stage-a.json",
+      "text_chars": 43,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-stage-a-pattern-invert-match",
+      "category": "round-trip",
+      "path": "fixtures/custom/yang-stage-a.json",
+      "text_chars": 50,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-stage-a-pattern-xml-rejected",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-stage-a.json",
+      "text_chars": 54,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-stage-a-length-unicode",
+      "category": "normal",
+      "path": "fixtures/custom/yang-stage-a.json",
+      "text_chars": 44,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-stage-a-length-binary-invalid",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-stage-a.json",
+      "text_chars": 46,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-stage-a-mandatory-min-round-trip",
+      "category": "round-trip",
+      "path": "fixtures/custom/yang-stage-a.json",
+      "text_chars": 93,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-stage-a-min-elements-invalid",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-stage-a.json",
+      "text_chars": 61,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-stage-a-mandatory-invalid",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-stage-a.json",
+      "text_chars": 55,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-uint8-bounds",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-unsigned-integers.json",
+      "text_chars": 51,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-uint8-underflow",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-unsigned-integers.json",
+      "text_chars": 34,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-uint8-overflow",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-unsigned-integers.json",
+      "text_chars": 35,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-uint16-bounds",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-unsigned-integers.json",
+      "text_chars": 53,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-uint16-underflow",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-unsigned-integers.json",
+      "text_chars": 34,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-uint16-overflow",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-unsigned-integers.json",
+      "text_chars": 37,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-uint32-bounds",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-unsigned-integers.json",
+      "text_chars": 58,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-uint32-underflow",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-unsigned-integers.json",
+      "text_chars": 34,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-uint32-overflow",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-unsigned-integers.json",
+      "text_chars": 42,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-uint64-bounds",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-unsigned-integers.json",
+      "text_chars": 68,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-uint64-underflow",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-unsigned-integers.json",
+      "text_chars": 34,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-type-uint64-overflow",
+      "category": "bounds",
+      "path": "fixtures/custom/yang-unsigned-integers.json",
+      "text_chars": 52,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-yangxml-namespace-normal",
+      "category": "normal",
+      "path": "fixtures/custom/yangxml-mapping.json",
+      "text_chars": 53,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-yangxml-namespace-mismatch",
+      "category": "bounds",
+      "path": "fixtures/custom/yangxml-mapping.json",
+      "text_chars": 55,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-yangxml-list-key-missing",
+      "category": "bounds",
+      "path": "fixtures/custom/yangxml-mapping.json",
+      "text_chars": 68,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-yangxml-list-key-conflict",
+      "category": "bounds",
+      "path": "fixtures/custom/yangxml-mapping.json",
+      "text_chars": 138,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-yangxml-choice-normal",
+      "category": "normal",
+      "path": "fixtures/custom/yangxml-mapping.json",
+      "text_chars": 97,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-yangxml-choice-conflict",
+      "category": "bounds",
+      "path": "fixtures/custom/yangxml-mapping.json",
+      "text_chars": 79,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "custom-yangxml-semantic-round-trip",
+      "category": "round-trip",
+      "path": "fixtures/custom/yangxml-mapping.json",
+      "text_chars": 151,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "reference-libnetconf2-config-excerpt",
+      "category": "reference",
+      "path": "fixtures/reference/libnetconf2-config-excerpt.json",
+      "text_chars": 138,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "reference-sysrepo-subscriptions-xml",
+      "category": "reference",
+      "path": "fixtures/reference/sysrepo-subscriptions-xml.json",
+      "text_chars": 1031,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-na-notification",
+      "category": "NA",
+      "path": "fixtures/rfc6241/na-inventory.json",
+      "text_chars": 0,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-na-transport",
+      "category": "NA",
+      "path": "fixtures/rfc6241/na-inventory.json",
+      "text_chars": 0,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-na-chunked-framing",
+      "category": "NA",
+      "path": "fixtures/rfc6241/na-inventory.json",
+      "text_chars": 0,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-na-s4-1-rpc-skeleton",
+      "category": "NA",
+      "path": "fixtures/rfc6241/na-inventory.json",
+      "text_chars": 149,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-na-s4-1-my-own-method",
+      "category": "NA",
+      "path": "fixtures/rfc6241/na-inventory.json",
+      "text_chars": 251,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-na-s4-1-rock-the-house",
+      "category": "NA",
+      "path": "fixtures/rfc6241/na-inventory.json",
+      "text_chars": 188,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-na-s7-2-edit-operation-remove",
+      "category": "NA",
+      "path": "fixtures/rfc6241/na-inventory.json",
+      "text_chars": 0,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-na-s7-9-kill-session-exchange",
+      "category": "NA",
+      "path": "fixtures/rfc6241/na-inventory.json",
+      "text_chars": 247,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-na-s8-3-4-1-commit-exchange",
+      "category": "NA",
+      "path": "fixtures/rfc6241/na-inventory.json",
+      "text_chars": 201,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-na-s8-3-4-2-discard-changes",
+      "category": "NA",
+      "path": "fixtures/rfc6241/na-inventory.json",
+      "text_chars": 98,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-na-s8-4-4-1-confirmed-commit-exchange",
+      "category": "NA",
+      "path": "fixtures/rfc6241/na-inventory.json",
+      "text_chars": 221,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-na-s8-4-4-1-cancel-commit-exchange",
+      "category": "NA",
+      "path": "fixtures/rfc6241/na-inventory.json",
+      "text_chars": 208,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-na-s8-4-5-1-confirmed-commit-timeout-exchange",
+      "category": "NA",
+      "path": "fixtures/rfc6241/na-inventory.json",
+      "text_chars": 259,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-na-s8-4-5-1-persistent-commit-start-exchange",
+      "category": "NA",
+      "path": "fixtures/rfc6241/na-inventory.json",
+      "text_chars": 248,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-na-s8-4-5-1-persistent-commit-confirm-exchange",
+      "category": "NA",
+      "path": "fixtures/rfc6241/na-inventory.json",
+      "text_chars": 242,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-na-s8-6-4-1-validate-exchange",
+      "category": "NA",
+      "path": "fixtures/rfc6241/na-inventory.json",
+      "text_chars": 242,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-na-appendix-b-netconf-xsd",
+      "category": "NA",
+      "path": "fixtures/rfc6241/na-inventory.json",
+      "text_chars": 0,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-na-appendix-c-ietf-netconf-yang",
+      "category": "NA",
+      "path": "fixtures/rfc6241/na-inventory.json",
+      "text_chars": 0,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-na-e-1-3-validate-candidate",
+      "category": "NA",
+      "path": "fixtures/rfc6241/na-inventory.json",
+      "text_chars": 130,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-na-e-1-4-confirmed-commit",
+      "category": "NA",
+      "path": "fixtures/rfc6241/na-inventory.json",
+      "text_chars": 147,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-na-e-1-6-confirming-commit",
+      "category": "NA",
+      "path": "fixtures/rfc6241/na-inventory.json",
+      "text_chars": 89,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-e-1-1-lock-candidate",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-e-1-1-lock-candidate.json",
+      "text_chars": 122,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-e-1-1-lock-running",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-e-1-1-lock-running.json",
+      "text_chars": 120,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-e-1-2-copy-config-checkpoint",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-e-1-2-copy-config-checkpoint.json",
+      "text_chars": 197,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-e-1-3-edit-config-candidate",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-e-1-3-edit-config-candidate.json",
+      "text_chars": 228,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-e-1-4-edit-config-running",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-e-1-4-edit-config-running.json",
+      "text_chars": 226,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-e-1-6-copy-config-startup",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-e-1-6-copy-config-startup.json",
+      "text_chars": 174,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-e-1-7-unlock-candidate",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-e-1-7-unlock-candidate.json",
+      "text_chars": 126,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-e-1-7-unlock-running",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-e-1-7-unlock-running.json",
+      "text_chars": 124,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-edit-config-error",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-edit-config-error.json",
+      "text_chars": 1000,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-get-config",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-get-config.json",
+      "text_chars": 679,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-hello",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-hello.json",
+      "text_chars": 342,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s4-1-get-no-parameters",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s4-1-get-no-parameters.json",
+      "text_chars": 86,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s4-2-get-user-id-exchange",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s4-2-get-user-id-exchange.json",
+      "text_chars": 359,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s4-3-missing-message-id-reply",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s4-3-missing-message-id-reply.json",
+      "text_chars": 342,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s4-3-missing-message-id-request",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s4-3-missing-message-id-request.json",
+      "text_chars": 135,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s4-3-multiple-errors",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s4-3-multiple-errors.json",
+      "text_chars": 894,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s4-4-ok",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s4-4-ok.json",
+      "text_chars": 97,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s6-2-1-namespace-filter",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s6-2-1-namespace-filter.json",
+      "text_chars": 87,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s6-2-2-attribute-filter",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s6-2-2-attribute-filter.json",
+      "text_chars": 177,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s6-2-3-containment-filter",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s6-2-3-containment-filter.json",
+      "text_chars": 108,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s6-2-4-selection-filter",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s6-2-4-selection-filter.json",
+      "text_chars": 108,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s6-2-5-content-match-filter",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s6-2-5-content-match-filter.json",
+      "text_chars": 173,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s6-4-1-no-filter-exchange",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s6-4-1-no-filter-exchange.json",
+      "text_chars": 258,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s6-4-2-empty-filter-exchange",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s6-4-2-empty-filter-exchange.json",
+      "text_chars": 259,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s6-4-3-users-subtree-exchange",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s6-4-3-users-subtree-exchange.json",
+      "text_chars": 916,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s6-4-3-users-user-request",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s6-4-3-users-user-request.json",
+      "text_chars": 283,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s6-4-4-names-exchange",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s6-4-4-names-exchange.json",
+      "text_chars": 633,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s6-4-5-one-user-exchange",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s6-4-5-one-user-exchange.json",
+      "text_chars": 672,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s6-4-6-user-elements-exchange",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s6-4-6-user-elements-exchange.json",
+      "text_chars": 638,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s6-4-7-multiple-subtrees-exchange",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s6-4-7-multiple-subtrees-exchange.json",
+      "text_chars": 905,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s6-4-8-attribute-name-exchange",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s6-4-8-attribute-name-exchange.json",
+      "text_chars": 639,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s6-4-8-child-name-request",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s6-4-8-child-name-request.json",
+      "text_chars": 283,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s7-2-edit-config-delete-interface-exchange",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s7-2-edit-config-delete-interface-exchange.json",
+      "text_chars": 528,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s7-2-edit-config-delete-ospf-interface-exchange",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s7-2-edit-config-delete-ospf-interface-exchange.json",
+      "text_chars": 620,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s7-2-edit-config-replace-interface-exchange",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s7-2-edit-config-replace-interface-exchange.json",
+      "text_chars": 570,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s7-2-edit-config-set-mtu-exchange",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s7-2-edit-config-set-mtu-exchange.json",
+      "text_chars": 422,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s7-3-copy-config-url-exchange",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s7-3-copy-config-url-exchange.json",
+      "text_chars": 332,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s7-4-delete-config-startup-exchange",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s7-4-delete-config-startup-exchange.json",
+      "text_chars": 258,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s7-5-lock-denied-exchange",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s7-5-lock-denied-exchange.json",
+      "text_chars": 584,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s7-5-lock-success-exchange",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s7-5-lock-success-exchange.json",
+      "text_chars": 256,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s7-6-unlock-exchange",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s7-6-unlock-exchange.json",
+      "text_chars": 236,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s7-7-get-stats-exchange",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s7-7-get-stats-exchange.json",
+      "text_chars": 610,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s7-8-close-session-exchange",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s7-8-close-session-exchange.json",
+      "text_chars": 208,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s8-3-5-1-get-config-candidate",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s8-3-5-1-get-config-candidate.json",
+      "text_chars": 142,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s8-3-5-2-lock-candidate",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s8-3-5-2-lock-candidate.json",
+      "text_chars": 122,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s8-3-5-2-unlock-candidate",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s8-3-5-2-unlock-candidate.json",
+      "text_chars": 126,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s8-5-5-1-edit-config-rollback-exchange",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s8-5-5-1-edit-config-rollback-exchange.json",
+      "text_chars": 475,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s8-7-5-1-copy-config-startup",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s8-7-5-1-copy-config-startup.json",
+      "text_chars": 174,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc6241-s8-9-5-1-get-config-xpath-exchange",
+      "category": "normal",
+      "path": "fixtures/rfc6241/rfc6241-s8-9-5-1-get-config-xpath-exchange.json",
+      "text_chars": 577,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-4-2-8-augment",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 137,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-4-2-9-rpc-request",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 217,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-4-2-9-rpc-reply",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 206,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-4-2-9-action-request",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 306,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-4-2-9-action-reply",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 189,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-4-2-10-notification",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 320,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-5-1-2-1-edit-config",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 429,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-6-4-1-1-notification-accessible-tree",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 138,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-6-4-1-1-action-input-accessible-tree",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 135,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-6-4-1-1-action-output-accessible-tree",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 137,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-6-4-1-1-top-level-notification",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 126,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-5-9-edit-config-delete-container",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 378,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-6-8-edit-config-set-leaf",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 402,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-7-10-edit-config-merge-leaf-list",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 414,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-7-10-edit-config-insert-leaf-list",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 566,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-8-3-1-unique-invalid-fragment",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 156,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-8-3-1-unique-valid-fragment",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 198,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-8-7-edit-config-create-list",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 459,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-8-7-edit-config-edit-list",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 392,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-8-7-edit-config-insert-list",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 681,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-8-7-edit-config-move-list",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 646,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-9-6-edit-config-choice-empty",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 378,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-10-4-anydata",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 469,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-11-4-anyxml-default-prefix",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 106,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-11-4-anyxml-explicit-prefix",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 116,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-14-5-rpc-request",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 182,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-14-5-rpc-reply",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 108,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-15-3-action-request",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 309,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-15-3-action-reply",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 202,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-16-3-top-level-notification",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 337,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-16-3-nested-notification",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 344,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-17-3-augment-list",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 433,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-17-3-augment-choice-existing-case",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 71,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-17-3-augment-choice-new-case",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 75,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-9-9-6-leafref-key-fragment",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 359,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-9-9-6-leafref-notification",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 260,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-9-10-5-identityref-default-namespace",
+      "category": "NA",
+      "path": "fixtures/rfc7950/na-inventory.json",
+      "text_chars": 20,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-4-2-2-1-leaf",
+      "category": "normal",
+      "path": "fixtures/rfc7950/rfc7950-4-2-2-1-leaf.json",
+      "text_chars": 37,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-4-2-2-2-leaf-list-fragment",
+      "category": "normal",
+      "path": "fixtures/rfc7950/rfc7950-4-2-2-2-leaf-list-fragment.json",
+      "text_chars": 148,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-4-2-2-3-container",
+      "category": "normal",
+      "path": "fixtures/rfc7950/rfc7950-4-2-2-3-container.json",
+      "text_chars": 75,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-4-2-2-4-list-fragment",
+      "category": "normal",
+      "path": "fixtures/rfc7950/rfc7950-4-2-2-4-list-fragment.json",
+      "text_chars": 297,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-4-2-5-typedef",
+      "category": "normal",
+      "path": "fixtures/rfc7950/rfc7950-4-2-5-typedef.json",
+      "text_chars": 25,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-4-2-6-grouping-uses",
+      "category": "normal",
+      "path": "fixtures/rfc7950/rfc7950-4-2-6-grouping-uses.json",
+      "text_chars": 103,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-4-2-7-choice-empty",
+      "category": "normal",
+      "path": "fixtures/rfc7950/rfc7950-4-2-7-choice-empty.json",
+      "text_chars": 37,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-5-6-5-yang-library",
+      "category": "normal",
+      "path": "fixtures/rfc7950/rfc7950-5-6-5-yang-library.json",
+      "text_chars": 674,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-6-4-1-1-data-tree",
+      "category": "normal",
+      "path": "fixtures/rfc7950/rfc7950-6-4-1-1-data-tree.json",
+      "text_chars": 86,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-13-4-grouping-uses",
+      "category": "normal",
+      "path": "fixtures/rfc7950/rfc7950-7-13-4-grouping-uses.json",
+      "text_chars": 93,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-5-9-container",
+      "category": "normal",
+      "path": "fixtures/rfc7950/rfc7950-7-5-9-container.json",
+      "text_chars": 56,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-6-8-leaf",
+      "category": "normal",
+      "path": "fixtures/rfc7950/rfc7950-7-6-8-leaf.json",
+      "text_chars": 17,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-7-10-leaf-list-fragment",
+      "category": "normal",
+      "path": "fixtures/rfc7950/rfc7950-7-7-10-leaf-list-fragment.json",
+      "text_chars": 59,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-8-7-list",
+      "category": "normal",
+      "path": "fixtures/rfc7950/rfc7950-7-8-7-list.json",
+      "text_chars": 96,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-7-9-6-choice-empty",
+      "category": "round-trip",
+      "path": "fixtures/rfc7950/rfc7950-7-9-6-choice-empty.json",
+      "text_chars": 31,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-9-10-5-identityref-des",
+      "category": "normal",
+      "path": "fixtures/rfc7950/rfc7950-9-10-5-identityref-des.json",
+      "text_chars": 53,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-9-10-5-identityref-mc",
+      "category": "normal",
+      "path": "fixtures/rfc7950/rfc7950-9-10-5-identityref-mc.json",
+      "text_chars": 56,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-9-10-5-identityref-x",
+      "category": "normal",
+      "path": "fixtures/rfc7950/rfc7950-9-10-5-identityref-x.json",
+      "text_chars": 49,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-9-11-4-empty",
+      "category": "normal",
+      "path": "fixtures/rfc7950/rfc7950-9-11-4-empty.json",
+      "text_chars": 13,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-9-12-4-union-fragment",
+      "category": "round-trip",
+      "path": "fixtures/rfc7950/rfc7950-9-12-4-union-fragment.json",
+      "text_chars": 78,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-9-13-4-instance-identifier-user",
+      "category": "normal",
+      "path": "fixtures/rfc7950/rfc7950-9-13-4-instance-identifier-user.json",
+      "text_chars": 116,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-9-6-5-enumeration",
+      "category": "normal",
+      "path": "fixtures/rfc7950/rfc7950-9-6-5-enumeration.json",
+      "text_chars": 22,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-9-7-5-bits",
+      "category": "normal",
+      "path": "fixtures/rfc7950/rfc7950-9-7-5-bits.json",
+      "text_chars": 42,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-9-9-6-leafref-default-address-fragment",
+      "category": "normal",
+      "path": "fixtures/rfc7950/rfc7950-9-9-6-leafref-default-address-fragment.json",
+      "text_chars": 392,
+      "max_xml_depth": null,
+      "max_frames": null
+    },
+    {
+      "case_id": "rfc7950-9-9-6-leafref-interface-fragment",
+      "category": "normal",
+      "path": "fixtures/rfc7950/rfc7950-9-9-6-leafref-interface-fragment.json",
+      "text_chars": 126,
+      "max_xml_depth": null,
+      "max_frames": null
+    }
+  ]
+}

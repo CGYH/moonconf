@@ -1,0 +1,7 @@
+{
+  "moon": "0.1.20261126 (ccd306a)",
+  "moonc": "v1.0.0-rc1+3c0520448",
+  "moonrun": "0.1.20261126 (ccd306a)",
+  "core": "v1.0.0-rc1+3c0520448",
+  "source_commands": ["moon version --all", "moonc -v"]
+}
