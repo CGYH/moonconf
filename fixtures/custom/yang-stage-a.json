@@ -1,0 +1,208 @@
+[
+  {
+    "case_id": "custom-stage-a-range-typedef-round-trip",
+    "category": "round-trip",
+    "kind": "yangxml",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "9.2.4"
+    },
+    "input": "<value xmlns=\"urn:stage:a:range\">11</value>",
+    "yang": "module stage-a-range { yang-version 1.1; namespace \"urn:stage:a:range\"; prefix r; typedef base { type int32 { range \"1..4 | 10..20\"; } } leaf value { type base { range \"11..max\"; } } }",
+    "expected": {
+      "status": "success",
+      "values": [
+        "11"
+      ],
+      "type": "int32",
+      "round_trip": true
+    },
+    "derivation": "编辑组合：module 包装、uint/int XML 实例与 typedef 链由本项目添加；range 合法 11..max 取交集 11..20 来自 RFC 7950 §9.2.5，非法 11..100 另由单元测试覆盖。",
+    "na_reason": null,
+    "input_size": {
+      "text_chars": 43
+    }
+  },
+  {
+    "case_id": "custom-stage-a-range-typedef-outside",
+    "category": "bounds",
+    "kind": "yangxml",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "9.2.4"
+    },
+    "input": "<value xmlns=\"urn:stage:a:range\">21</value>",
+    "yang": "module stage-a-range { yang-version 1.1; namespace \"urn:stage:a:range\"; prefix r; typedef base { type int32 { range \"1..4 | 10..20\"; } } leaf value { type base { range \"11..max\"; } } }",
+    "expected": {
+      "status": "local_failure",
+      "error_code": "YANG_VALUE_TYPE_ERROR",
+      "reason": "outside_declared_range",
+      "path": "/value"
+    },
+    "derivation": "编辑组合：以 21 验证基础范围和派生范围均参与值校验；不是 RFC 连续原文示例。",
+    "na_reason": null,
+    "input_size": {
+      "text_chars": 43
+    }
+  },
+  {
+    "case_id": "custom-stage-a-pattern-invert-match",
+    "category": "round-trip",
+    "kind": "yangxml",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "9.4.7"
+    },
+    "input": "<value xmlns=\"urn:stage:a:pattern\">enabled</value>",
+    "yang": "module stage-a-pattern { yang-version 1.1; namespace \"urn:stage:a:pattern\"; prefix p; leaf value { type string { length \"1..max\"; pattern '[a-zA-Z_][a-zA-Z0-9\\-_.]*'; pattern '[xX][mM][lL].*' { modifier invert-match; } } } }",
+    "expected": {
+      "status": "success",
+      "values": [
+        "enabled"
+      ],
+      "type": "string",
+      "round_trip": true
+    },
+    "derivation": "编辑组合：YANG 限制来自 RFC 7950 §9.4.7，添加完整 module 和 XML 命名空间以形成自足 fixture。",
+    "na_reason": null,
+    "input_size": {
+      "text_chars": 50
+    }
+  },
+  {
+    "case_id": "custom-stage-a-pattern-xml-rejected",
+    "category": "bounds",
+    "kind": "yangxml",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "9.4.7"
+    },
+    "input": "<value xmlns=\"urn:stage:a:pattern\">xml-element</value>",
+    "yang": "module stage-a-pattern { yang-version 1.1; namespace \"urn:stage:a:pattern\"; prefix p; leaf value { type string { length \"1..max\"; pattern '[a-zA-Z_][a-zA-Z0-9\\-_.]*'; pattern '[xX][mM][lL].*' { modifier invert-match; } } } }",
+    "expected": {
+      "status": "local_failure",
+      "error_code": "YANG_VALUE_TYPE_ERROR",
+      "reason": "pattern_mismatch",
+      "path": "/value"
+    },
+    "derivation": "编辑组合：XML 包装和 namespace 由本项目添加；xml-element 为 RFC 7950 §9.4.7 给出的非法字符串。",
+    "na_reason": null,
+    "input_size": {
+      "text_chars": 54
+    }
+  },
+  {
+    "case_id": "custom-stage-a-length-unicode",
+    "category": "normal",
+    "kind": "yangxml",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "9.4.4"
+    },
+    "input": "<value xmlns=\"urn:stage:a:length\">你好</value>",
+    "yang": "module stage-a-length { yang-version 1.1; namespace \"urn:stage:a:length\"; prefix l; leaf value { type string { length 2; } } }",
+    "expected": {
+      "status": "success",
+      "values": [
+        "你好"
+      ],
+      "type": "string"
+    },
+    "derivation": "编辑组合：用两个 Unicode 字符验证 RFC 7950 §9.4.4 的字符数语义，而不是 UTF-8 字节数。",
+    "na_reason": null,
+    "input_size": {
+      "text_chars": 44
+    }
+  },
+  {
+    "case_id": "custom-stage-a-length-binary-invalid",
+    "category": "bounds",
+    "kind": "yangxml",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "9.8.1"
+    },
+    "input": "<value xmlns=\"urn:stage:a:binary\">TQ==</value>",
+    "yang": "module stage-a-binary { yang-version 1.1; namespace \"urn:stage:a:binary\"; prefix b; leaf value { type binary { length 3; } } }",
+    "expected": {
+      "status": "local_failure",
+      "error_code": "YANG_VALUE_TYPE_ERROR",
+      "reason": "outside_declared_length",
+      "path": "/value"
+    },
+    "derivation": "编辑组合：TQ== 解码为一个八位组，用于验证 binary 的 length 是八位组数而非 base64 文本长度。",
+    "na_reason": null,
+    "input_size": {
+      "text_chars": 46
+    }
+  },
+  {
+    "case_id": "custom-stage-a-mandatory-min-round-trip",
+    "category": "round-trip",
+    "kind": "yangxml",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "7.6.5, 7.7.5, 7.7.7"
+    },
+    "input": "<root xmlns=\"urn:stage:a:nodes\"><required>x</required><alias>b</alias><alias>a</alias></root>",
+    "yang": "module stage-a-nodes { yang-version 1.1; namespace \"urn:stage:a:nodes\"; prefix n; container root { presence \"yes\"; leaf required { type string; mandatory true; } leaf-list alias { type string; min-elements 1; max-elements 2; ordered-by user; } } }",
+    "expected": {
+      "status": "success",
+      "values": [
+        "x",
+        "b",
+        "a"
+      ],
+      "round_trip": true
+    },
+    "derivation": "编辑组合：验证 mandatory、min/max-elements、ordered-by user 的顺序保留与 XML 往返；不是 RFC 连续示例。",
+    "na_reason": null,
+    "input_size": {
+      "text_chars": 93
+    }
+  },
+  {
+    "case_id": "custom-stage-a-min-elements-invalid",
+    "category": "bounds",
+    "kind": "yangxml",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "7.7.5"
+    },
+    "input": "<root xmlns=\"urn:stage:a:nodes\"><required>x</required></root>",
+    "yang": "module stage-a-nodes { yang-version 1.1; namespace \"urn:stage:a:nodes\"; prefix n; container root { presence \"yes\"; leaf required { type string; mandatory true; } leaf-list alias { type string; min-elements 1; max-elements 2; ordered-by user; } } }",
+    "expected": {
+      "status": "local_failure",
+      "error_code": "YANG_VALUE_TYPE_ERROR",
+      "reason": "min_elements:1",
+      "path": "/root/alias"
+    },
+    "derivation": "编辑组合：缺少 alias 用于执行 min-elements 数据树校验。",
+    "na_reason": null,
+    "input_size": {
+      "text_chars": 61
+    }
+  },
+  {
+    "case_id": "custom-stage-a-mandatory-invalid",
+    "category": "bounds",
+    "kind": "yangxml",
+    "standard": {
+      "rfc": "RFC 7950",
+      "section": "7.6.5"
+    },
+    "input": "<root xmlns=\"urn:stage:a:nodes\"><alias>a</alias></root>",
+    "yang": "module stage-a-nodes { yang-version 1.1; namespace \"urn:stage:a:nodes\"; prefix n; container root { presence \"yes\"; leaf required { type string; mandatory true; } leaf-list alias { type string; min-elements 1; max-elements 2; ordered-by user; } } }",
+    "expected": {
+      "status": "local_failure",
+      "error_code": "YANG_VALUE_TYPE_ERROR",
+      "reason": "mandatory_missing",
+      "path": "/root/required"
+    },
+    "derivation": "编辑组合：缺少 required 用于执行 mandatory 数据树校验。",
+    "na_reason": null,
+    "input_size": {
+      "text_chars": 55
+    }
+  }
+]
