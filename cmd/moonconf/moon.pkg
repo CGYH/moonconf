@@ -1,0 +1,16 @@
+import {
+  "CGYH/moonconf/src/acceptance",
+  "CGYH/moonconf/src/diagnostic",
+  "CGYH/moonconf/src/netconf",
+  "CGYH/moonconf/src/profile",
+  "CGYH/moonconf/src/xml",
+  "CGYH/moonconf/src/yang",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+  "moonbitlang/core/string",
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "-all+native"
